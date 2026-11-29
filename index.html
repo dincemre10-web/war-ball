@@ -68,14 +68,15 @@
 
     /* Royal Indigo & Gold Theme Panels */
     .royal-panel {
-      background: linear-gradient(180deg, #1b1738 0%, #120f26 100%);
-      border: 1px solid var(--gold-border);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 224, 150, 0.15);
+      background: radial-gradient(circle at top, #251f4d 0%, #161230 62%, #0e0b20 100%);
+      border: 1.5px solid var(--gold-border);
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 224, 150, 0.22);
     }
 
     .royal-card {
-      background: linear-gradient(180deg, #252049 0%, #191533 100%);
-      border: 1px solid rgba(180, 145, 82, 0.45);
+      background: linear-gradient(180deg, #27214d 0%, #181433 100%);
+      border: 1px solid rgba(196, 158, 92, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
       transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
     }
 
@@ -85,23 +86,23 @@
 
     .royal-card.active-weapon {
       border: 1.5px solid #ffd97d;
-      background: linear-gradient(180deg, #382f68 0%, #241d49 100%);
-      box-shadow: 0 0 14px rgba(255, 217, 125, 0.35), inset 0 0 8px rgba(255, 217, 125, 0.2);
+      background: linear-gradient(180deg, #3c3270 0%, #241d49 100%);
+      box-shadow: 0 0 16px rgba(255, 217, 125, 0.4), inset 0 0 10px rgba(255, 217, 125, 0.22);
     }
 
     .royal-card.active-skill {
       border: 1.5px solid #38bdf8;
       background: linear-gradient(180deg, #1e3a5f 0%, #172554 100%);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
     }
 
     .royal-btn {
-      background: linear-gradient(180deg, #d4a243 0%, #9c7023 100%);
-      border: 1px solid #ffe49e;
+      background: linear-gradient(180deg, #e2b14e 0%, #a47422 100%);
+      border: 1px solid #ffe8a8;
       color: #140f1d;
       font-weight: 800;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
-      box-shadow: 0 4px 14px rgba(212, 162, 67, 0.35);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+      box-shadow: 0 4px 16px rgba(212, 162, 67, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
       transition: transform 0.12s ease, filter 0.12s ease;
     }
 
@@ -114,10 +115,11 @@
     }
 
     .royal-btn-secondary {
-      background: linear-gradient(180deg, #2a2452 0%, #1b1638 100%);
-      border: 1px solid #8c6f3e;
-      color: #f3d285;
+      background: linear-gradient(180deg, #2d2658 0%, #1b1638 100%);
+      border: 1px solid #9c7c44;
+      color: #f6d88e;
       font-weight: 600;
+      box-shadow: inset 0 1px 0 rgba(255, 232, 168, 0.12);
       transition: transform 0.12s ease, border-color 0.12s ease;
     }
 
@@ -240,7 +242,8 @@
       #onlineModal > div,
       #resultModal > div,
       #objectiveModal > div,
-      #pwaInstallModal > div {
+      #pwaInstallModal > div,
+      #battleTutorialModal > div {
         max-height: 94dvh !important;
         overflow-y: auto !important;
       }
@@ -301,6 +304,16 @@
     .phone-rotate-anim {
       animation: rotatePhoneHint 2.4s infinite ease-in-out;
     }
+
+    @keyframes dragGestureDemo {
+      0% { transform: translate(0px, 0px) scale(1); opacity: 0.95; }
+      45% { transform: translate(-28px, 22px) scale(0.92); opacity: 1; }
+      75% { transform: translate(-28px, 22px) scale(0.92); opacity: 1; }
+      100% { transform: translate(0px, 0px) scale(1); opacity: 0.4; }
+    }
+    .drag-hand-anim {
+      animation: dragGestureDemo 2s infinite ease-in-out;
+    }
   </style>
 </head>
 <body>
@@ -336,18 +349,18 @@
     <!-- ===================================================================== -->
     <!-- 1. TOP HUD BAR (Battle Mode)                                          -->
     <!-- ===================================================================== -->
-    <header id="topHud" class="hidden shrink-0 z-20 px-2 sm:px-4 py-1.5 sm:py-2 bg-[#131029] border-b border-[#8c6f3e]/80 shadow-lg">
+    <header id="topHud" class="hidden shrink-0 z-20 px-2 sm:px-4 py-1.5 sm:py-2 bg-gradient-to-b from-[#1a1538] to-[#110e24] border-b border-[#9c7c44]/85 shadow-xl">
       <div class="max-w-[1600px] mx-auto grid grid-cols-12 items-center gap-1.5 sm:gap-3">
 
         <!-- LEFT PLAYER -->
         <div class="col-span-4 sm:col-span-5 flex items-center gap-2 sm:gap-3">
-          <div id="p1AvatarBox" class="w-9 h-9 sm:w-11 sm:h-11 rounded-lg border-2 border-[#e5b85c] bg-[#241e47] flex items-center justify-center shrink-0 shadow-md overflow-hidden"></div>
+          <div id="p1AvatarBox" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl border-2 border-[#e5b85c] bg-[#241e47] flex items-center justify-center shrink-0 shadow-md overflow-hidden"></div>
           <div class="flex-1 min-w-0">
             <div class="flex items-center justify-between gap-1">
               <span id="p1NameLabel" class="font-royal font-bold text-[11px] sm:text-sm tracking-wide text-[#f8e3b4] truncate">OSMANLI</span>
               <span id="p1HpText" class="text-[10px] sm:text-xs font-bold text-emerald-300 shrink-0">480/480</span>
             </div>
-            <div class="w-full h-2 sm:h-2.5 bg-[#0b0918] rounded-full overflow-hidden border border-[#5c4928] mt-0.5">
+            <div class="w-full h-2 sm:h-2.5 bg-[#0b0918] rounded-full overflow-hidden border border-[#5c4928] mt-0.5 shadow-inner">
               <div id="p1HpBar" class="h-full bg-gradient-to-r from-emerald-500 via-lime-400 to-amber-300 transition-all duration-300" style="width: 100%"></div>
             </div>
             <div class="w-full h-1 sm:h-1.5 bg-[#0b0918] rounded-full overflow-hidden mt-0.5">
@@ -361,12 +374,15 @@
           <div id="battleStageTitle" class="font-royal font-bold text-[10px] sm:text-xs text-[#ffd97d] tracking-wider leading-tight truncate max-w-full">
             BÖLÜM 1 • SINIR KARAKOLU
           </div>
-          <div id="windIndicator" class="text-[10px] sm:text-xs font-medium text-slate-300 flex items-center gap-1 mt-0.5">
+          <div id="windIndicator" class="text-[10px] sm:text-xs font-semibold text-amber-100 bg-[#1f1a3d]/90 border border-[#8c6f3e]/60 px-2.5 py-0.5 rounded-full flex items-center gap-1 mt-0.5 shadow-inner">
             <span>Rüzgar yok</span>
           </div>
-          <div class="flex items-center gap-1.5 mt-1">
-            <button id="btnOpenPauseMenu" type="button" class="px-3 sm:px-4 py-0.5 rounded-full text-[10px] sm:text-xs font-bold tracking-wider uppercase bg-[#231d47] hover:bg-[#312961] text-[#f3d285] border border-[#8c6f3e] transition active:scale-95">
+          <div class="flex items-center gap-1 sm:gap-1.5 mt-1">
+            <button id="btnOpenPauseMenu" type="button" class="px-2.5 sm:px-3.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold tracking-wider uppercase bg-[#231d47] hover:bg-[#312961] text-[#f3d285] border border-[#8c6f3e] transition active:scale-95">
               MENÜ
+            </button>
+            <button id="btnOpenBattleTutorial" type="button" class="w-6 h-6 rounded-full flex items-center justify-center bg-[#231d47] hover:bg-[#312961] text-sky-300 border border-sky-500/60 text-xs font-extrabold transition active:scale-95" title="Nasıl Oynanır? / How to Play">
+              ?
             </button>
             <button id="btnToggleFullscreen" type="button" class="w-6 h-6 rounded-full flex items-center justify-center bg-[#231d47] hover:bg-[#312961] text-[#f3d285] border border-[#8c6f3e] text-xs transition active:scale-95" title="Tam Ekran / Fullscreen">
               ⛶
@@ -384,14 +400,14 @@
               <span id="p2HpText" class="text-[10px] sm:text-xs font-bold text-emerald-300 shrink-0">480/480</span>
               <span id="p2NameLabel" class="font-royal font-bold text-[11px] sm:text-sm tracking-wide text-[#f8e3b4] truncate">BİZANS</span>
             </div>
-            <div class="w-full h-2 sm:h-2.5 bg-[#0b0918] rounded-full overflow-hidden border border-[#5c4928] mt-0.5">
+            <div class="w-full h-2 sm:h-2.5 bg-[#0b0918] rounded-full overflow-hidden border border-[#5c4928] mt-0.5 shadow-inner">
               <div id="p2HpBar" class="h-full bg-gradient-to-l from-emerald-500 via-lime-400 to-amber-300 transition-all duration-300 ml-auto" style="width: 100%"></div>
             </div>
             <div class="w-full h-1 sm:h-1.5 bg-[#0b0918] rounded-full overflow-hidden mt-0.5">
               <div id="p2SubBar" class="h-full bg-gradient-to-l from-sky-400 to-cyan-300 transition-all duration-300 ml-auto" style="width: 100%"></div>
             </div>
           </div>
-          <div id="p2AvatarBox" class="w-9 h-9 sm:w-11 sm:h-11 rounded-lg border-2 border-[#e5b85c] bg-[#241e47] flex items-center justify-center shrink-0 shadow-md overflow-hidden"></div>
+          <div id="p2AvatarBox" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl border-2 border-[#e5b85c] bg-[#241e47] flex items-center justify-center shrink-0 shadow-md overflow-hidden"></div>
         </div>
 
       </div>
@@ -405,7 +421,7 @@
 
       <!-- Active Turn & Online Status Pill -->
       <div id="turnStatusBadge" class="hidden absolute top-2.5 left-2.5 sm:top-3 sm:left-4 z-10 pointer-events-none flex flex-wrap items-center gap-2">
-        <div id="turnPill" class="px-3 py-1 rounded-full bg-[#131029]/90 border border-[#8c6f3e] backdrop-blur-sm shadow-md flex items-center gap-2">
+        <div id="turnPill" class="px-3.5 py-1 rounded-full bg-[#131029]/92 border border-[#e5b85c] backdrop-blur-md shadow-lg flex items-center gap-2">
           <span id="turnDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
           <span id="turnLabel" class="text-xs sm:text-sm font-bold text-[#ffd97d] tracking-wide">SIRA: OSMANLI</span>
         </div>
@@ -416,7 +432,7 @@
       </div>
 
       <!-- Precision Aim Controls -->
-      <div id="precisionControls" class="hidden absolute bottom-2.5 left-2.5 sm:bottom-3 sm:left-4 z-10 flex items-center gap-1.5 bg-[#131029]/85 backdrop-blur-sm border border-[#8c6f3e]/80 rounded-xl p-1.5 shadow-lg">
+      <div id="precisionControls" class="hidden absolute bottom-2.5 left-2.5 sm:bottom-3 sm:left-4 z-10 flex items-center gap-1.5 bg-[#131029]/90 backdrop-blur-md border border-[#9c7c44] rounded-xl p-1.5 shadow-xl">
         <div class="flex items-center gap-1">
           <button type="button" data-aim="angle-down" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#241e47] active:bg-[#3a306e] border border-[#8c6f3e]/60 text-[#ffd97d] font-bold text-sm flex items-center justify-center">▼</button>
           <div class="px-1.5 text-center min-w-[46px]">
@@ -443,7 +459,7 @@
       </div>
 
       <!-- Helper Hint Pill -->
-      <div id="touchHintPill" class="hidden sm:flex absolute top-3 right-4 z-10 pointer-events-none px-3 py-1 rounded-full bg-[#131029]/75 border border-[#8c6f3e]/50 text-[11px] text-amber-100/90">
+      <div id="touchHintPill" class="hidden sm:flex absolute top-3 right-4 z-10 pointer-events-none px-3.5 py-1 rounded-full bg-[#131029]/85 border border-[#8c6f3e]/70 text-[11px] text-amber-100 shadow">
         Ekranda sürükleyerek nişan al ve bırak!
       </div>
     </main>
@@ -451,33 +467,33 @@
     <!-- ===================================================================== -->
     <!-- 3. BOTTOM ARSENAL, 4-TIER SIEGE UPGRADE & KINGDOM SKILLS BAR          -->
     <!-- ===================================================================== -->
-    <footer id="bottomHud" class="hidden shrink-0 z-20 px-2 sm:px-4 py-1.5 sm:py-2 bg-[#131029] border-t border-[#8c6f3e]/80 shadow-2xl">
+    <footer id="bottomHud" class="hidden shrink-0 z-20 px-2 sm:px-4 py-1.5 sm:py-2 bg-gradient-to-t from-[#0d0a1f] to-[#161232] border-t border-[#9c7c44]/85 shadow-2xl">
       <div class="max-w-[1600px] mx-auto flex flex-col gap-1.5">
 
         <!-- Row 1: Standard Arsenal -->
         <div class="grid grid-cols-5 gap-1.5 sm:gap-2 max-w-3xl">
           <button type="button" data-weapon="stone" class="weapon-btn royal-card active-weapon rounded-lg px-2 py-1.5 text-left flex flex-col justify-between min-h-[44px]">
-            <span id="wepStoneName" class="font-bold text-[10px] sm:text-xs text-[#ffd97d] tracking-wide leading-tight truncate">TAŞ</span>
+            <span id="wepStoneName" class="font-bold text-[10px] sm:text-xs text-[#ffd97d] tracking-wide leading-tight truncate">🪨 TAŞ</span>
             <span id="wepStoneCost" class="text-[9px] sm:text-[11px] text-slate-300 leading-tight">bedava</span>
           </button>
 
           <button type="button" data-weapon="fireball" class="weapon-btn royal-card rounded-lg px-2 py-1.5 text-left flex flex-col justify-between min-h-[44px]">
-            <span id="wepFireballName" class="font-bold text-[10px] sm:text-xs text-[#ffd97d] tracking-wide leading-tight truncate">ATEŞ KÜRESİ</span>
+            <span id="wepFireballName" class="font-bold text-[10px] sm:text-xs text-[#ffd97d] tracking-wide leading-tight truncate">🔥 ATEŞ KÜRESİ</span>
             <span id="wepFireballCost" class="text-[9px] sm:text-[11px] text-amber-300/90 leading-tight">10 altın</span>
           </button>
 
           <button type="button" data-weapon="triple" class="weapon-btn royal-card rounded-lg px-2 py-1.5 text-left flex flex-col justify-between min-h-[44px]">
-            <span id="wepTripleName" class="font-bold text-[10px] sm:text-xs text-[#ffd97d] tracking-wide leading-tight truncate">ÜÇLÜ SALVO</span>
+            <span id="wepTripleName" class="font-bold text-[10px] sm:text-xs text-[#ffd97d] tracking-wide leading-tight truncate">☄️ ÜÇLÜ SALVO</span>
             <span id="wepTripleCost" class="text-[9px] sm:text-[11px] text-amber-300/90 leading-tight">15 altın</span>
           </button>
 
           <button type="button" data-weapon="cannon" class="weapon-btn royal-card rounded-lg px-2 py-1.5 text-left flex flex-col justify-between min-h-[44px]">
-            <span id="wepCannonName" class="font-bold text-[10px] sm:text-xs text-[#ffd97d] tracking-wide leading-tight truncate">TOP GÜLLESİ</span>
+            <span id="wepCannonName" class="font-bold text-[10px] sm:text-xs text-[#ffd97d] tracking-wide leading-tight truncate">💣 TOP GÜLLESİ</span>
             <span id="wepCannonCost" class="text-[9px] sm:text-[11px] text-amber-300/90 leading-tight">🔒 Sv.3 Top</span>
           </button>
 
           <button type="button" data-weapon="repair" class="weapon-btn royal-card rounded-lg px-2 py-1.5 text-left flex flex-col justify-between min-h-[44px]">
-            <span id="wepRepairName" class="font-bold text-[10px] sm:text-xs text-emerald-300 tracking-wide leading-tight truncate">ONAR</span>
+            <span id="wepRepairName" class="font-bold text-[10px] sm:text-xs text-emerald-300 tracking-wide leading-tight truncate">🛠️ ONAR</span>
             <span id="wepRepairCost" class="text-[9px] sm:text-[11px] text-amber-300/90 leading-tight">12 altın</span>
           </button>
         </div>
@@ -495,14 +511,14 @@
               <span id="skill2Sub" class="text-[9px] sm:text-[11px] text-sky-300 leading-tight truncate">🔒 Sv.3 Top</span>
             </button>
 
-            <button id="btnUpgradeSiegeHud" type="button" class="royal-card border-amber-400/70 rounded-lg px-2 sm:px-3 py-1.5 text-left flex flex-col justify-between min-h-[44px] max-w-[175px] flex-1">
+            <button id="btnUpgradeSiegeHud" type="button" class="royal-card border-amber-400/75 rounded-lg px-2 sm:px-3 py-1.5 text-left flex flex-col justify-between min-h-[44px] max-w-[185px] flex-1">
               <span id="siegeHudName" class="font-bold text-[10px] sm:text-xs text-amber-300 tracking-wide leading-tight truncate">⚙️ SV.1 MANCINIK</span>
               <span id="siegeHudSub" class="text-[9px] sm:text-[11px] text-emerald-300 leading-tight truncate">Yükselt (150 altın)</span>
             </button>
           </div>
 
           <div class="shrink-0 text-right pl-1 sm:pl-2">
-            <div class="text-[11px] sm:text-sm text-slate-300 font-medium">
+            <div class="text-[11px] sm:text-sm text-slate-300 font-medium bg-[#1d173c] border border-[#8c6f3e]/60 px-2.5 py-1 rounded-xl shadow-inner">
               <span id="hudTreasuryLabel">Savaş hazinesi:</span> <span id="goldAmountText" class="font-extrabold text-base sm:text-xl text-[#ffd97d]">54</span>
             </div>
           </div>
@@ -514,10 +530,10 @@
     <!-- ===================================================================== -->
     <!-- 4. MAIN MENU OVERLAY (Start Screen)                                   -->
     <!-- ===================================================================== -->
-    <section id="mainMenuScreen" class="fixed inset-0 z-40 flex items-center justify-center p-3 sm:p-6 bg-gradient-to-b from-[#0d0b1e]/92 via-[#151130]/92 to-[#0d0b1e]/95 backdrop-blur-md overflow-y-auto">
+    <section id="mainMenuScreen" class="fixed inset-0 z-40 flex items-center justify-center p-3 sm:p-6 bg-gradient-to-b from-[#0d0b1e]/94 via-[#151130]/94 to-[#0d0b1e]/96 backdrop-blur-md overflow-y-auto">
       <div class="royal-panel w-full max-w-4xl rounded-2xl p-4 sm:p-7 my-auto relative overflow-hidden">
 
-        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#ffd97d] to-transparent"></div>
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-[#ffd97d] to-transparent"></div>
 
         <!-- Top Bar: Mobile App Install (iOS/Android) + Language Switcher -->
         <div class="flex items-center justify-between gap-2 mb-2 sm:mb-3">
@@ -534,14 +550,14 @@
 
         <!-- Header -->
         <div class="text-center mb-4 sm:mb-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#241e47] border border-[#8c6f3e] text-[11px] sm:text-xs font-semibold text-[#ffd97d] mb-2">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#241e47] border border-[#e5b85c]/80 text-[11px] sm:text-xs font-semibold text-[#ffd97d] mb-2 shadow">
             <span>⚔️</span>
             <span id="menuBadgeText">TARİHİ KALE KUŞATMASI</span>
           </div>
-          <h1 class="font-royal text-3xl sm:text-5xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-[#fff2c6] via-[#e5b85c] to-[#9c6e22] drop-shadow">
+          <h1 class="font-royal text-3xl sm:text-5xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-[#fff5d6] via-[#e5b85c] to-[#9c6e22] drop-shadow">
             WAR BALL
           </h1>
-          <p id="menuSubtitleText" class="font-royal text-xs sm:text-base tracking-[0.22em] text-amber-200/80 uppercase mt-0.5">
+          <p id="menuSubtitleText" class="font-royal text-xs sm:text-base tracking-[0.22em] text-amber-200/85 uppercase mt-0.5">
             Krallıkların Kuşatması
           </p>
         </div>
@@ -602,13 +618,61 @@
             <span id="btnObjectiveText">Oyunun Amacı & Savaş Rehberi</span>
           </button>
 
-          <div class="flex items-center gap-2 text-xs text-amber-200/70 font-royal">
+          <div class="flex items-center gap-2 text-xs text-amber-200/75 font-royal">
             <span id="menuMottoText">⚜️ Sancaklar Göklere, Surlar Yerle Bir!</span>
           </div>
         </div>
 
       </div>
     </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4A. FIRST-TIME IN-BATTLE TUTORIAL OVERLAY (How to Play)               -->
+    <!-- ===================================================================== -->
+    <div id="battleTutorialModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-sm">
+      <div class="royal-panel w-full max-w-xl rounded-2xl overflow-hidden border-2 border-[#ffd97d] shadow-2xl">
+        <div class="px-5 py-3 bg-[#151130] border-b border-[#8c6f3e]/70 flex items-center justify-between">
+          <h2 id="tutModalTitle" class="font-royal text-sm sm:text-lg font-bold text-[#ffd97d]">🎯 SAVAŞ MEYDANI REHBERİ (NASIL OYNANIR?)</h2>
+          <button id="btnCloseBattleTutorialX" type="button" class="w-8 h-8 rounded-lg bg-[#252049] text-slate-300 hover:text-white font-bold">✕</button>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-3.5 text-xs sm:text-sm text-slate-200">
+          <!-- Animated Gesture Visual -->
+          <div class="p-3 rounded-xl bg-[#120f26] border border-[#8c6f3e]/60 flex items-center gap-4">
+            <div class="w-16 h-16 rounded-xl bg-[#241e47] border border-amber-400/60 flex items-center justify-center shrink-0 relative overflow-hidden">
+              <div class="w-2.5 h-2.5 rounded-full bg-amber-300"></div>
+              <div class="drag-hand-anim text-2xl absolute">👆</div>
+            </div>
+            <div>
+              <div id="tutStep1Title" class="font-royal font-bold text-[#ffd97d] text-xs sm:text-sm">1. Sürükle, Nişan Al ve Ateşle!</div>
+              <p id="tutStep1Desc" class="text-xs text-slate-300 mt-0.5">
+                Ekranda parmağını veya fareyi <strong>geriye ve aşağı</strong> çekerek atış açısını ve gücünü ayarla, bıraktığında ateşle. İstersen sol alttaki <strong>▲/▼</strong> ve <strong>+/−</strong> tuşlarını kullanabilirsin.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-[#120f26] border border-[#8c6f3e]/50">
+              <div id="tutStep2Title" class="font-royal font-bold text-sky-300 text-xs mb-1">2. Rüzgar & Vadi Engelleri</div>
+              <p id="tutStep2Desc" class="text-[11px] text-slate-300 leading-relaxed">
+                Kaleler arasındaki <strong>kaya tepelerini, su kemerlerini ve barut arabalarını</strong> aşmak için yüksek kavisli atış yap; üstteki rüzgar yönünü hesaba kat!
+              </p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#120f26] border border-[#8c6f3e]/50">
+              <div id="tutStep3Title" class="font-royal font-bold text-emerald-300 text-xs mb-1">3. Alt Surları Yık & Mancınığı Geliştir</div>
+              <p id="tutStep3Desc" class="text-[11px] text-slate-300 leading-relaxed">
+                Alt taşları yıktığında üstteki bloklar <strong>yerçekimiyle çöker</strong>! Kazandığın altınlarla mancınığını yükselterek <strong>Top Güllesi ve Şahi Topu</strong> aç.
+              </p>
+            </div>
+          </div>
+
+          <button id="btnConfirmBattleTutorial" type="button" class="royal-btn w-full py-3 rounded-xl font-royal text-xs sm:text-sm">
+            ANLADIM, SAVAŞA BAŞLA! ⚔️
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- ===================================================================== -->
     <!-- 4B. STORY DIALOGUE OVERLAY (Pre-Battle Commander Clash)               -->
@@ -833,7 +897,7 @@
 
           <div class="space-y-3">
             <div id="onlineInfoBox" class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-xs text-emerald-200">
-              <strong>Online Düello:</strong> Oda kurduğunda oluşan <strong>5 haneli kodu</strong> arkadaşına gönder, anında karşılıklı bağlanıp oynayın.
+              <strong>Online Düello:</strong> Oda kurduğunda oluşan <strong>5 haneli kodu</strong> arkadaşına gönder, anında karşılıklı bağlanıp oynayın. Online maçlarda mancınık yükseltmeleri <strong>100, 200 ve 300 altın</strong> olarak ilerler!
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1002,7 +1066,7 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- JAVASCRIPT: BILINGUAL I18N, 4-TIER SIEGE, 2.5D ENGINE, AI & MULTIPLAYER   -->
+  <!-- JAVASCRIPT: BILINGUAL I18N, STRUCTURAL PHYSICS, BALLISTIC AI & ONLINE     -->
   <!-- ========================================================================= -->
   <script>
     (() => {
@@ -1043,11 +1107,11 @@
           hudPower: 'Güç',
           hudFire: 'ATEŞ!',
           touchHint: 'Ekranda sürükleyerek nişan al ve bırak!',
-          wepStone: 'TAŞ',
-          wepFireball: 'ATEŞ KÜRESİ',
-          wepTriple: 'ÜÇLÜ SALVO',
-          wepCannon: 'TOP GÜLLESİ',
-          wepRepair: 'ONAR',
+          wepStone: '🪨 TAŞ',
+          wepFireball: '🔥 ATEŞ KÜRESİ',
+          wepTriple: '☄️ ÜÇLÜ SALVO',
+          wepCannon: '💣 TOP GÜLLESİ',
+          wepRepair: '🛠️ ONAR',
           free: 'bedava',
           goldUnit: 'altın',
           goldUnitCap: 'Altın',
@@ -1064,6 +1128,15 @@
           roomLabel: (code) => `Oda: ${code}`,
           passiveLabel: 'Pasif:',
           abilitiesLabel: 'Yetenekler:',
+          // First-time Battle Tutorial Overlay
+          tutModalTitle: '🎯 SAVAŞ MEYDANI REHBERİ (NASIL OYNANIR?)',
+          tutStep1Title: '1. Sürükle, Nişan Al ve Ateşle!',
+          tutStep1Desc: 'Ekranda parmağını veya fareyi <strong>geriye ve aşağı</strong> çekerek atış açısını ve gücünü ayarla, bıraktığında ateşle. İstersen sol alttaki <strong>▲/▼</strong> ve <strong>+/−</strong> tuşlarını kullanabilirsin.',
+          tutStep2Title: '2. Rüzgar & Vadi Engelleri',
+          tutStep2Desc: 'Kaleler arasındaki <strong>kaya tepelerini, su kemerlerini ve barut arabalarını</strong> aşmak için yüksek kavisli atış yap; üstteki rüzgar yönünü hesaba kat!',
+          tutStep3Title: '3. Alt Surları Yık & Mancınığı Geliştir',
+          tutStep3Desc: 'Alt taşları yıktığında üstteki bloklar <strong>yerçekimiyle çöker</strong>! Kazandığın altınlarla mancınığını yükselterek <strong>Top Güllesi ve Şahi Topu</strong> aç.',
+          tutConfirmBtn: 'ANLADIM, SAVAŞA BAŞLA! ⚔️',
           // 4-Tier Siege System
           siegeTiers: [
             { name: 'Ahşap Mancınık', short: 'SV.1 MANCINIK', desc: 'Temel kuşatma mancınığı. Top Güllesi ve Şahi Topu atamaz.' },
@@ -1104,23 +1177,24 @@
             <div class="p-3.5 rounded-xl bg-[#120f26] border border-[#8c6f3e]/50">
               <h3 class="font-royal font-bold text-[#ffd97d] text-sm mb-1">🎯 Oyunun Temel Amacı</h3>
               <p>
-                Rakip krallığın surlarını, kesme taş kulelerini ve <strong>Kraliyet Sancağı</strong> burcunu top ve mancınık atışlarıyla yıkarak düşman kale canını <strong>0'a indirmektir</strong>. Her başarılı isabet Savaş Hazinene altın kazandırır; bu altınlarla kuşatma silahını yükseltebilir, daha yıkıcı mühimmatlar alabilir veya kaleni onarabilirsin.
+                Geniş kuşatma vadisindeki engelleri aşarak rakip krallığın surlarını, kulelerini ve <strong>Kraliyet Sancağı</strong> burcunu top ve mancınık atışlarıyla yıkmaktır. Alt sur blokları yıkıldığında üstteki taşlar gerçekçi yerçekimiyle çöker!
               </p>
             </div>
             <div class="p-3.5 rounded-xl bg-[#120f26] border border-[#8c6f3e]/50">
               <h3 class="font-royal font-bold text-[#ffd97d] text-sm mb-1">⚙️ 4 Kademeli Kuşatma Silahı Sistemi</h3>
               <ul class="list-disc pl-4 space-y-1 text-slate-300">
                 <li><strong>Sv. 1 Ahşap Mancınık:</strong> Başlangıç kuşatma silahıdır. Taş, Ateş Küresi ve Üçlü Salvo atar; Top Güllesi ve Şahi Topu atamaz.</li>
-                <li><strong>Sv. 2 Ağır Trebuchet:</strong> Karşı ağırlıklı dev mancınık (+%8 menzil, +%10 hasar, Dev Trebuchet yeteneğini açar).</li>
+                <li><strong>Sv. 2 Ağır Trebuchet:</strong> Karşı ağırlıklı dev mancınık (+%8 menzil, +%10 hasar).</li>
                 <li><strong>Sv. 3 Tunç Kuşatma Topu:</strong> Namlulu ateşli top! <strong>TOP GÜLLESİ</strong> ve <strong>ŞAHİ TOPU / BARUT FIÇISI</strong> cephanelerini açar (+%15 hasar).</li>
                 <li><strong>Sv. 4 İmparatorluk Şahi Bataryası:</strong> Zırhlı nihai top bataryası (+%22 hasar ve ağır topçu cephanelerinde -4 altın indirim).</li>
+                <li><strong>Online Arena Kademeleri:</strong> Online maçlarda mancınık yükseltmeleri sırasıyla <strong>100, 200 ve 300 altın</strong> olarak ilerler!</li>
               </ul>
             </div>
             <div class="p-3.5 rounded-xl bg-[#120f26] border border-[#8c6f3e]/50">
-              <h3 class="font-royal font-bold text-[#ffd97d] text-sm mb-1">🎯 Nişan Alma & Rüzgar Fiziği</h3>
+              <h3 class="font-royal font-bold text-[#ffd97d] text-sm mb-1">🎯 Nişan Alma, Engeller & Rüzgar Fiziği</h3>
               <ul class="list-disc pl-4 space-y-1 text-slate-300">
                 <li><strong>Dokunmatik / Fare:</strong> Ekranda parmağını geriye ve aşağı doğru sürükleyerek açı ve gücü ayarla, bıraktığında ateşle.</li>
-                <li><strong>Hassas Ayar:</strong> Sol alttaki <strong>▲ / ▼</strong> ve <strong>+ / −</strong> tuşlarıyla ince ayar yapıp <strong>ATEŞ!</strong> butonuna basabilirsin.</li>
+                <li><strong>Vadi Engelleri:</strong> Kaleler arasındaki kaya tepeleri, su kemerleri ve barut arabaları alçak atışları durdurur; kavisli atış yap veya barut arabalarını patlat!</li>
                 <li><strong>Kraliyet Burcu Kritiği:</strong> Sancak taşıyan tepe kulenin vurulması <strong>%45 kritik hasar</strong> verir!</li>
               </ul>
             </div>
@@ -1167,7 +1241,7 @@
           setupStartBtn: 'SAVAŞI BAŞLAT ⚔️',
           onlineTitle: 'ONLINE ARENA',
           onlineSub: 'Oda kodu oluştur veya arkadaşına katılarak online savaş',
-          onlineInfoHTML: '<strong>Online Düello:</strong> Oda kurduğunda oluşan <strong>5 haneli kodu</strong> arkadaşına gönder, anında karşılıklı bağlanıp oynayın.',
+          onlineInfoHTML: '<strong>Online Düello:</strong> Oda kurduğunda oluşan <strong>5 haneli kodu</strong> arkadaşına gönder, anında karşılıklı bağlanıp oynayın. Online maçlarda mancınık yükseltmeleri <strong>100, 200 ve 300 altın</strong> olarak ilerler!',
           onlineHostTitle: '1. Oda Kur (Ev Sahibi)',
           onlineHostDesc: 'Sana özel 5 haneli kısa bir savaş odası kodu üretir.',
           onlineHostBtn: 'Oda Kur',
@@ -1234,6 +1308,7 @@
           floatShield: 'KUTSAL KALKAN AKTİF',
           floatSandstorm: 'KUM FIRTINASI!',
           floatCrit: (dmg) => `KRİTİK -${dmg}!`,
+          floatCollapse: (dmg) => `ÇÖKME -${dmg}`,
           floatLoot: (g) => `+${g} ALTIN`,
           floatBurn: (dmg) => `YANMA -${dmg}`,
           windSurpriseBreeze: '🌬️ Ani Meltem!',
@@ -1271,11 +1346,11 @@
           hudPower: 'Power',
           hudFire: 'FIRE!',
           touchHint: 'Drag on screen to aim and release!',
-          wepStone: 'STONE',
-          wepFireball: 'FIREBALL',
-          wepTriple: 'TRIPLE SALVO',
-          wepCannon: 'CANNONBALL',
-          wepRepair: 'REPAIR',
+          wepStone: '🪨 STONE',
+          wepFireball: '🔥 FIREBALL',
+          wepTriple: '☄️ TRIPLE SALVO',
+          wepCannon: '💣 CANNONBALL',
+          wepRepair: '🛠️ REPAIR',
           free: 'free',
           goldUnit: 'gold',
           goldUnitCap: 'Gold',
@@ -1292,6 +1367,14 @@
           roomLabel: (code) => `Room: ${code}`,
           passiveLabel: 'Passive:',
           abilitiesLabel: 'Abilities:',
+          tutModalTitle: '🎯 BATTLEFIELD GUIDE (HOW TO PLAY)',
+          tutStep1Title: '1. Drag, Aim & Fire!',
+          tutStep1Desc: 'Drag your finger or mouse <strong>backward and downward</strong> on screen to set angle and power, then release to fire. You can also use the bottom-left <strong>▲/▼</strong> and <strong>+/−</strong> controls.',
+          tutStep2Title: '2. Wind & Valley Obstacles',
+          tutStep2Desc: 'Arc your shots over <strong>rocky hills, aqueducts, and powder wagons</strong> between the castles, and watch the wind indicator at the top!',
+          tutStep3Title: '3. Collapse Lower Walls & Upgrade',
+          tutStep3Desc: 'Destroying lower blocks causes upper stones to <strong>collapse under gravity</strong>! Spend gold to upgrade your siege engine and unlock <strong>Cannonballs & Basilica Bombards</strong>.',
+          tutConfirmBtn: 'GOT IT, START SIEGE! ⚔️',
           siegeTiers: [
             { name: 'Wooden Catapult', short: 'LV.1 CATAPULT', desc: 'Starter siege catapult. Cannot fire Cannonballs or Basilica Bombards.' },
             { name: 'Heavy Trebuchet', short: 'LV.2 TREBUCHET', desc: 'Counterweight trebuchet (+8% range, +10% damage, unlocks Grand Trebuchet).' },
@@ -1328,23 +1411,24 @@
             <div class="p-3.5 rounded-xl bg-[#120f26] border border-[#8c6f3e]/50">
               <h3 class="font-royal font-bold text-[#ffd97d] text-sm mb-1">🎯 Core Objective</h3>
               <p>
-                Demolish the rival kingdom's ramparts, stone towers, and <strong>Royal Banner Keep</strong> using cannon and catapult fire to reduce enemy fortress HP to <strong>0</strong>. Every hit earns gold for your War Treasury so you can upgrade your siege engine, buy stronger ammunition, or repair your castle.
+                Arc your shots across the wide siege valley and its obstacles to demolish the rival kingdom's ramparts and <strong>Royal Banner Keep</strong>. When lower wall blocks break, upper blocks realistically collapse under gravity!
               </p>
             </div>
             <div class="p-3.5 rounded-xl bg-[#120f26] border border-[#8c6f3e]/50">
               <h3 class="font-royal font-bold text-[#ffd97d] text-sm mb-1">⚙️ 4-Tier Siege Engine Progression</h3>
               <ul class="list-disc pl-4 space-y-1 text-slate-300">
                 <li><strong>Lv.1 Wooden Catapult:</strong> Starter siege engine. Fires Stone, Fireball, and Triple Salvo; Cannonballs and Basilica Bombards are locked.</li>
-                <li><strong>Lv.2 Heavy Trebuchet:</strong> Counterweight giant trebuchet (+8% range, +10% damage, unlocks Grand Trebuchet).</li>
+                <li><strong>Lv.2 Heavy Trebuchet:</strong> Counterweight giant trebuchet (+8% range, +10% damage).</li>
                 <li><strong>Lv.3 Bronze Siege Cannon:</strong> Gunpowder barrel artillery! Unlocks <strong>CANNONBALL</strong> and <strong>BASILICA / POWDER KEG</strong> (+15% damage).</li>
                 <li><strong>Lv.4 Imperial Basilica Battery:</strong> Armored grand bombard (+22% damage and -4 gold discount on heavy artillery shells).</li>
+                <li><strong>Online Arena Tiers:</strong> In Online matches, siege upgrades cost <strong>100, 200, and 300 gold</strong>!</li>
               </ul>
             </div>
             <div class="p-3.5 rounded-xl bg-[#120f26] border border-[#8c6f3e]/50">
-              <h3 class="font-royal font-bold text-[#ffd97d] text-sm mb-1">🎯 Aiming & Wind Physics</h3>
+              <h3 class="font-royal font-bold text-[#ffd97d] text-sm mb-1">🎯 Aiming, Obstacles & Wind Physics</h3>
               <ul class="list-disc pl-4 space-y-1 text-slate-300">
                 <li><strong>Touch / Mouse:</strong> Drag backward and downward to set angle and power, release to fire.</li>
-                <li><strong>Precision Controls:</strong> Use bottom-left <strong>▲ / ▼</strong> and <strong>+ / −</strong> buttons to fine-tune and press <strong>FIRE!</strong>.</li>
+                <li><strong>Valley Obstacles:</strong> Rocky hills, aqueduct arches, and explosive supply wagons sit between the fortresses—arc high over them or detonate supply wagons!</li>
                 <li><strong>Royal Keep Critical:</strong> Striking the banner-bearing top keep deals <strong>+45% critical damage</strong>!</li>
               </ul>
             </div>
@@ -1390,7 +1474,7 @@
           setupStartBtn: 'START BATTLE ⚔️',
           onlineTitle: 'ONLINE ARENA',
           onlineSub: 'Create a room code or join a friend for online siege battles',
-          onlineInfoHTML: '<strong>Online Duel:</strong> Share the generated <strong>5-character room code</strong> with your friend to battle live.',
+          onlineInfoHTML: '<strong>Online Duel:</strong> Share the generated <strong>5-character room code</strong> with your friend to battle live. Online siege upgrades cost <strong>100, 200, and 300 gold</strong>!',
           onlineHostTitle: '1. Create Room (Host)',
           onlineHostDesc: 'Generates a unique 5-character battle room code.',
           onlineHostBtn: 'Create Room',
@@ -1457,6 +1541,7 @@
           floatShield: 'HOLY AEGIS ACTIVE',
           floatSandstorm: 'SANDSTORM!',
           floatCrit: (dmg) => `CRIT -${dmg}!`,
+          floatCollapse: (dmg) => `COLLAPSE -${dmg}`,
           floatLoot: (g) => `+${g} GOLD`,
           floatBurn: (dmg) => `BURN -${dmg}`,
           windSurpriseBreeze: '🌬️ Sudden Breeze!',
@@ -1907,7 +1992,7 @@
       }
 
       /* =========================================================================
-       * 4. MOBILE & DESKTOP PROCEDURAL SOUND ENGINE (WEB AUDIO + PCM WAV FALLBACK)
+       * 4. MOBILE & DESKTOP PROCEDURAL SOUND ENGINE
        * ========================================================================= */
       class SiegeSoundEngine {
         constructor() {
@@ -2045,23 +2130,23 @@
           if (this.ctx && this.ctx.state === 'running') {
             try {
               const now = this.ctx.currentTime;
-              const dur = 0.42;
+              const dur = 0.48;
               const bufSize = Math.floor(this.ctx.sampleRate * dur);
               const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
               const data = buf.getChannelData(0);
               for (let i = 0; i < bufSize; i++) {
-                data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufSize, 1.8);
+                data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufSize, 1.75);
               }
               const noise = this.ctx.createBufferSource();
               noise.buffer = buf;
 
               const filter = this.ctx.createBiquadFilter();
               filter.type = 'lowpass';
-              filter.frequency.setValueAtTime(420, now);
-              filter.frequency.exponentialRampToValueAtTime(75, now + dur);
+              filter.frequency.setValueAtTime(440, now);
+              filter.frequency.exponentialRampToValueAtTime(65, now + dur);
 
               const gain = this.ctx.createGain();
-              gain.gain.setValueAtTime(0.35, now);
+              gain.gain.setValueAtTime(0.38, now);
               gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
 
               noise.connect(filter);
@@ -2088,15 +2173,15 @@
               const osc = this.ctx.createOscillator();
               const gain = this.ctx.createGain();
               osc.type = isCrit ? 'square' : 'triangle';
-              const startFreq = isCrit ? 320 : mat === 'brick' ? 180 : 140;
+              const startFreq = isCrit ? 320 : mat === 'brick' ? 180 : 120;
               osc.frequency.setValueAtTime(startFreq, now);
-              osc.frequency.exponentialRampToValueAtTime(48, now + 0.16);
+              osc.frequency.exponentialRampToValueAtTime(42, now + 0.17);
               gain.gain.setValueAtTime(isCrit ? 0.24 : 0.16, now);
-              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
               osc.connect(gain);
               gain.connect(this.ctx.destination);
               osc.start(now);
-              osc.stop(now + 0.18);
+              osc.stop(now + 0.19);
               return;
             } catch (e) {}
           }
@@ -2390,16 +2475,17 @@
       const onlineMgr = new OnlineArenaManager();
 
       /* =========================================================================
-       * 7. CORE 2.5D/3D PHYSICS, 4-TIER SIEGE & ARTILLERY BATTLE ENGINE
+       * 7. CORE 2.5D STRUCTURAL PHYSICS, OBSTACLES & BALLISTIC AI ENGINE
        * ========================================================================= */
       class BattleEngine {
         constructor(canvas) {
           this.canvas = canvas;
           this.ctx = canvas.getContext('2d');
 
-          this.W = 1680;
-          this.H = 680;
-          this.groundY = 588;
+          // Expanded Wide Battlefield so Castles have greater distance & tactical valley obstacles
+          this.W = 2160;
+          this.H = 740;
+          this.groundY = 640;
 
           this.mode = 'campaign';
           this.chapterId = 1;
@@ -2425,10 +2511,12 @@
           this.players = [null, null];
 
           this.blocks = [];
+          this.obstacles = [];
           this.projectiles = [];
           this.particles = [];
           this.debris = [];
           this.smokeParticles = [];
+          this.shockwaves = [];
           this.floatingTexts = [];
           this.clouds = [];
           this.birds = [];
@@ -2440,32 +2528,34 @@
 
           this.shakeTime = 0;
           this.shakeIntensity = 0;
+          this.flashAlpha = 0;
           this.sandstormAlpha = 0;
           this.animTime = 0;
+          this.fireTickTimer = 0;
 
           this._initSceneryProps();
         }
 
         _initSceneryProps() {
           this.clouds = [
-            { x: 140, y: 95, scale: 1.05, speed: 7 },
-            { x: 520, y: 72, scale: 0.85, speed: 5 },
-            { x: 840, y: 115, scale: 1.15, speed: 8 },
-            { x: 1150, y: 82, scale: 1.25, speed: 6 },
-            { x: 1360, y: 135, scale: 0.9, speed: 9 }
+            { x: 160, y: 105, scale: 1.15, speed: 7 },
+            { x: 580, y: 80, scale: 0.9, speed: 5 },
+            { x: 1040, y: 120, scale: 1.25, speed: 8 },
+            { x: 1480, y: 88, scale: 1.3, speed: 6 },
+            { x: 1920, y: 135, scale: 0.95, speed: 9 }
           ];
           this.birds = [
-            { x: 260, y: 125, phase: 0, speed: 24 },
-            { x: 285, y: 138, phase: 1.2, speed: 24 },
-            { x: 640, y: 165, phase: 2.4, speed: 19 },
-            { x: 1060, y: 140, phase: 0.8, speed: 22 }
+            { x: 320, y: 135, phase: 0, speed: 24 },
+            { x: 350, y: 150, phase: 1.2, speed: 24 },
+            { x: 890, y: 170, phase: 2.4, speed: 19 },
+            { x: 1460, y: 145, phase: 0.8, speed: 22 }
           ];
           this.groundPebbles = [];
-          for (let i = 0; i < 85; i++) {
+          for (let i = 0; i < 110; i++) {
             this.groundPebbles.push({
-              x: (i * 21) % this.W,
-              y: this.groundY + 14 + ((i * 37) % 66),
-              rx: 5 + (i % 7),
+              x: (i * 23) % this.W,
+              y: this.groundY + 14 + ((i * 37) % 72),
+              rx: 5 + (i % 8),
               ry: 2.5 + (i % 3)
             });
           }
@@ -2494,8 +2584,10 @@
           this.particles = [];
           this.debris = [];
           this.smokeParticles = [];
+          this.shockwaves = [];
           this.floatingTexts = [];
           this.sandstormAlpha = 0;
+          this.flashAlpha = 0;
 
           const p1K = KINGDOMS[config.p1Kingdom || 'osmanli'];
           const p2K = KINGDOMS[config.p2Kingdom || 'bizans'];
@@ -2510,8 +2602,8 @@
           const p1MaxHp = Math.round((baseHp + upg.fortress * 55) * p1K.hpMult);
           const p2MaxHp = Math.round((baseHp + chapterEnemyHpBonus) * p2K.hpMult);
 
-          const startGold1 = (this.mode === 'campaign' ? playerProgress.campaignGold : 85) + upg.treasury * 25 + p1K.goldBonus;
-          const startGold2 = 85 + p2K.goldBonus + (this.mode === 'campaign' ? (this.chapterId - 1) * 15 : 0);
+          const startGold1 = (this.mode === 'campaign' ? playerProgress.campaignGold : (this.mode === 'online' ? 110 : 85)) + upg.treasury * 25 + p1K.goldBonus;
+          const startGold2 = (this.mode === 'online' ? 110 : 85) + p2K.goldBonus + (this.mode === 'campaign' ? (this.chapterId - 1) * 15 : 0);
 
           const p1Tier = this.mode === 'campaign'
             ? (upg.siegeEngine || 0)
@@ -2526,6 +2618,7 @@
           this.blocks = [];
           this._buildCastle(0, p1K, this.castleLayout);
           this._buildCastle(1, p2K, this.castleLayout);
+          this._buildBattlefieldObstacles();
 
           this._rollWind(false);
           if (this.mode === 'online' && !onlineMgr.isDemo && onlineMgr.role === 'guest') {
@@ -2545,8 +2638,8 @@
             maxHp,
             gold,
             siegeTier,
-            angle: 45,
-            power: 74,
+            angle: 46,
+            power: 76,
             selectedWeapon: 'stone',
             activeSkillAmmo: null,
             mehterBuff: false,
@@ -2554,10 +2647,18 @@
             skill1Cooldown: 0,
             skill2Cooldown: 0,
             powerUpgMult: 1 + powerUpgLevel * 0.10,
-            catapultX: side === 0 ? 405 : this.W - 405,
+            // Increased distance between castles & catapults (445 vs 1715 => 1270px span)
+            catapultX: side === 0 ? 445 : this.W - 445,
             catapultY: this.groundY,
             recoil: 0
           };
+        }
+
+        getSiegeUpgradeCost(player) {
+          if (!player || player.siegeTier >= 3) return 0;
+          // Online Arena uses 100 gold and its multiples (100, 200, 300)
+          const costs = this.mode === 'online' ? [100, 200, 300] : [150, 300, 450];
+          return costs[player.siegeTier] || costs[costs.length - 1];
         }
 
         getRequiredTierForSkill(skill) {
@@ -2594,8 +2695,7 @@
           const p = this.getActivePlayer();
           if (!p || p.siegeTier >= 3) return;
 
-          const upgradeCosts = [150, 300, 450];
-          const cost = upgradeCosts[p.siegeTier] || 450;
+          const cost = this.getSiegeUpgradeCost(p);
           if (p.gold < cost) {
             showToast(t('toastInsufficientGold', cost));
             return;
@@ -2611,7 +2711,7 @@
 
           sound.playFanfare('repair');
           const tierInfo = t('siegeTiers')[p.siegeTier];
-          this._spawnFloatingText(p.catapultX, p.catapultY - 92, `⚙️ ${tierInfo.short}!`, '#ffd97d');
+          this._spawnFloatingText(p.catapultX, p.catapultY - 96, `⚙️ ${tierInfo.short}!`, '#ffd97d');
           showToast(t('siegeUpgradedToast', tierInfo.name));
 
           if (this.mode === 'online' && !onlineMgr.isDemo) {
@@ -2627,59 +2727,62 @@
           onBattleStateUpdated();
         }
 
+        /* ---------------------------------------------------------------------
+         * 5 DISTINCT, SIEGEABLE CASTLE ARCHITECTURES (7 COLUMNS + COURTYARDS)
+         * --------------------------------------------------------------------- */
         _buildCastle(side, kingdom, layout) {
           const blockW = 36;
           const blockH = 22;
-          const cols = 6;
-          const baseStartX = side === 0 ? 110 : this.W - 110 - cols * blockW;
+          const cols = 7;
+          const baseStartX = side === 0 ? 96 : this.W - 96 - cols * blockW;
 
-          // Each kingdom has a distinct architectural silhouette, tower spacing & roof style
-          // Note: c = 0 is the rear wall, c = 5 is the front wall facing the battlefield
+          // Distinct architectural silhouettes with outer barbican walls, courtyards, and grand keeps
+          // c = 0 is rear curtain wall, c = 6 is forward barbican wall facing enemy siege lines
           const kingdomProfiles = {
             osmanli: {
-              // Imperial Mosque-Fortress Silhouette: Low outer walls, twin slender minaret-spires (c=1,3), grand central dome (c=2)
-              heights: [5, 9, 7, 9, 6, 4],
+              // Imperial Mosque-Fortress: Rear citadel (c=0), Grand Minaret (c=1), Royal Dome Keep (c=2,3), Second Minaret (c=4), Low Courtyard (c=5), Outer Barbican (c=6)
+              heights: [5, 10, 7, 7, 9, 4, 5],
               keepCol: 2,
               primaryMat: 'brick',
               accentMat: 'stone',
               trimMat: 'stone',
-              towerRoofs: { 0: 'ottoman_merlon', 1: 'minaret', 3: 'minaret', 4: 'ottoman_merlon', 5: 'ottoman_merlon' }
+              towerRoofs: { 0: 'ottoman_merlon', 1: 'minaret', 3: 'ottoman_merlon', 4: 'minaret', 5: 'ottoman_merlon', 6: 'ottoman_merlon' }
             },
             bizans: {
-              // Theodosian Stepped Triple-Wall: Soaring rear citadel (c=0,1), mid-tier bastion (c=2,3), low front moat wall (c=4,5)
-              heights: [10, 8, 7, 6, 5, 3],
-              keepCol: 1,
+              // Theodosian Triple-Tiered Wall: Soaring Imperial Blachernae Tower (c=0,1), Mid Wall (c=2,3), Inner Moat Wall (c=4,5), Outer Peribolos Wall (c=6)
+              heights: [11, 9, 7, 7, 5, 4, 3],
+              keepCol: 0,
               primaryMat: 'stone',
               accentMat: 'brick',
               trimMat: 'stone',
-              towerRoofs: { 0: 'byzantine_turret', 2: 'merlon', 3: 'merlon', 4: 'merlon', 5: 'merlon' }
+              towerRoofs: { 1: 'byzantine_turret', 2: 'merlon', 3: 'byzantine_turret', 4: 'merlon', 5: 'merlon', 6: 'merlon' }
             },
             kutsal_roma: {
-              // Gothic Needle-Spire Citadel: Tall front & rear pointed spires (c=1,4) flanking a deep courtyard (c=2,3)
-              heights: [6, 10, 5, 6, 11, 5],
+              // Gothic Alpine Citadel: Twin Towering Needle Spires (c=1,5), Deep Courtyard (c=2,3), Heavy Gatehouse Keep (c=4), Front Barbican (c=6)
+              heights: [6, 11, 4, 4, 8, 10, 5],
               keepCol: 4,
               primaryMat: 'stone',
               accentMat: 'stone',
               trimMat: 'stone',
-              towerRoofs: { 0: 'machicolation', 1: 'gothic_spire', 2: 'machicolation', 3: 'machicolation', 5: 'machicolation' }
+              towerRoofs: { 0: 'machicolation', 1: 'gothic_spire', 2: 'machicolation', 3: 'machicolation', 5: 'gothic_spire', 6: 'machicolation' }
             },
             memluk: {
-              // Cairo Oasis Palace-Citadel: Broad terraced ramparts with twin ribbed bulbous domes & sawtooth merlons
-              heights: [6, 8, 9, 8, 7, 5],
+              // Cairo Ablaq Citadel: Stepped Oasis Terraces, Twin Bulbous Ribbed Domes (c=1,3), Sawtooth Merlons, Forward Watch Wall (c=6)
+              heights: [5, 8, 9, 8, 6, 4, 5],
               keepCol: 2,
               primaryMat: 'brick',
               accentMat: 'stone',
               trimMat: 'stone',
-              towerRoofs: { 0: 'sawtooth', 1: 'mamluk_dome', 3: 'sawtooth', 4: 'sawtooth', 5: 'sawtooth' }
+              towerRoofs: { 0: 'sawtooth', 1: 'mamluk_dome', 3: 'mamluk_dome', 4: 'sawtooth', 5: 'sawtooth', 6: 'sawtooth' }
             },
             mogol: {
-              // Steppe Ordu & Great Khan Yurt-Pavilion: Wide pyramid timber-and-stone bastion with sweeping pavilion eaves
-              heights: [4, 6, 8, 8, 6, 4],
-              keepCol: 2,
+              // Karakorum Great Khan Stepped Timber & Granite Bastion: Wide Pyramid Silhouette with Sweeping Pavilion Roofs
+              heights: [4, 6, 8, 9, 8, 6, 4],
+              keepCol: 3,
               primaryMat: 'wood',
               accentMat: 'stone',
               trimMat: 'wood',
-              towerRoofs: { 0: 'palisade_spike', 1: 'pagoda', 3: 'pagoda', 4: 'palisade_spike', 5: 'palisade_spike' }
+              towerRoofs: { 0: 'palisade_spike', 1: 'pagoda', 2: 'pagoda', 4: 'pagoda', 5: 'pagoda', 6: 'palisade_spike' }
             }
           };
 
@@ -2709,7 +2812,7 @@
               const isTopOfCol = (r === h - 1) && (c !== prof.keepCol);
               const roofType = isTopOfCol ? (prof.towerRoofs[c] || 'merlon') : 'none';
 
-              const baseBlockHp = mat === 'stone' ? 130 : mat === 'brick' ? 75 : 45;
+              const baseBlockHp = mat === 'stone' ? 128 : mat === 'brick' ? 74 : 46;
               this.blocks.push({
                 id: `${side}_${c}_${r}`,
                 side,
@@ -2718,12 +2821,15 @@
                 row: r,
                 x: bx,
                 y: by,
+                vy: 0,
+                settled: true,
                 w: blockW,
                 h: blockH,
                 mat,
                 hp: baseBlockHp,
                 maxHp: baseBlockHp,
                 burnTurns: 0,
+                charLevel: 0,
                 isKeep: false,
                 roofType,
                 hasBanner: (c === cols - 1 && r === h - 1) || (c === 0 && r === h - 1)
@@ -2740,17 +2846,136 @@
                 row: h,
                 x: bx,
                 y: keepY,
+                vy: 0,
+                settled: true,
                 w: blockW,
                 h: blockH + 6,
                 mat: 'stone',
                 hp: 165,
                 maxHp: 165,
                 burnTurns: 0,
+                charLevel: 0,
                 isKeep: true,
                 roofType: 'keep',
                 hasBanner: false
               });
             }
+          }
+        }
+
+        /* ---------------------------------------------------------------------
+         * REALISTIC BATTLEFIELD OBSTACLES BETWEEN THE TWO CASTLES
+         * --------------------------------------------------------------------- */
+        _buildBattlefieldObstacles() {
+          this.obstacles = [];
+          const midX = this.W * 0.5;
+          const shift = Math.round((this.rng() - 0.5) * 140);
+
+          if (this.skyTheme === 'desert') {
+            // Desert Sandstone Mesa + Two Explosive Naphtha Supply Wagons + Date Palms
+            this.obstacles.push({
+              id: 'obs_mesa',
+              kind: 'rock_hill',
+              x: midX - 75 + shift,
+              y: this.groundY - 96,
+              w: 150,
+              h: 96,
+              hp: 260,
+              maxHp: 260,
+              explosive: false
+            });
+            this.obstacles.push({
+              id: 'obs_wagon_l',
+              kind: 'powder_wagon',
+              x: midX - 240,
+              y: this.groundY - 36,
+              w: 54,
+              h: 36,
+              hp: 40,
+              maxHp: 40,
+              explosive: true
+            });
+            this.obstacles.push({
+              id: 'obs_wagon_r',
+              kind: 'powder_wagon',
+              x: midX + 186,
+              y: this.groundY - 36,
+              w: 54,
+              h: 36,
+              hp: 40,
+              maxHp: 40,
+              explosive: true
+            });
+          } else if (this.skyTheme === 'dusk' || this.skyTheme === 'imperial') {
+            // Ancient Roman/Byzantine Ruined Aqueduct Pier in the center + Palisade Barricades
+            this.obstacles.push({
+              id: 'obs_aqueduct',
+              kind: 'ruin_pillar',
+              x: midX - 44 + shift * 0.5,
+              y: this.groundY - 128,
+              w: 88,
+              h: 128,
+              hp: 210,
+              maxHp: 210,
+              explosive: false
+            });
+            this.obstacles.push({
+              id: 'obs_barricade_l',
+              kind: 'timber_barricade',
+              x: midX - 255,
+              y: this.groundY - 46,
+              w: 48,
+              h: 46,
+              hp: 65,
+              maxHp: 65,
+              explosive: false
+            });
+            this.obstacles.push({
+              id: 'obs_barricade_r',
+              kind: 'timber_barricade',
+              x: midX + 207,
+              y: this.groundY - 46,
+              w: 48,
+              h: 46,
+              hp: 65,
+              maxHp: 65,
+              explosive: false
+            });
+          } else {
+            // Craggy Valley Outcrop + Timber Siege Barricade & Explosive Powder Cart
+            this.obstacles.push({
+              id: 'obs_crag',
+              kind: 'rock_hill',
+              x: midX - 68 + shift,
+              y: this.groundY - 104,
+              w: 136,
+              h: 104,
+              hp: 240,
+              maxHp: 240,
+              explosive: false
+            });
+            this.obstacles.push({
+              id: 'obs_barricade_l',
+              kind: 'timber_barricade',
+              x: midX - 250,
+              y: this.groundY - 48,
+              w: 50,
+              h: 48,
+              hp: 60,
+              maxHp: 60,
+              explosive: false
+            });
+            this.obstacles.push({
+              id: 'obs_wagon_r',
+              kind: 'powder_wagon',
+              x: midX + 200,
+              y: this.groundY - 36,
+              w: 54,
+              h: 36,
+              hp: 40,
+              maxHp: 40,
+              explosive: true
+            });
           }
         }
 
@@ -3032,6 +3257,7 @@
           if (this.players[0] && typeof msg.p0Hp === 'number') this.players[0].hp = Math.max(0, msg.p0Hp);
           if (this.players[1] && typeof msg.p1Hp === 'number') this.players[1].hp = Math.max(0, msg.p1Hp);
 
+          this._triggerVictoryCollapse(msg.winnerSide === 0 ? 1 : 0);
           this.gameOver = true;
           this.running = false;
           this.projectiles = [];
@@ -3043,8 +3269,21 @@
           onMatchCompleted(msg.winnerSide);
         }
 
+        _triggerVictoryCollapse(loserSide) {
+          for (const blk of this.blocks) {
+            if (blk.side === loserSide && blk.hp > 0) {
+              blk.hp = 0;
+              this._spawnBlockShatter(blk, 5);
+            }
+          }
+          this.shakeTime = 0.55;
+          this.shakeIntensity = 14;
+          this.flashAlpha = 0.35;
+        }
+
         _finishMatchAndNotify(winnerSide) {
           if (this.gameOver) return;
+          this._triggerVictoryCollapse(winnerSide === 0 ? 1 : 0);
           this.gameOver = true;
           this.running = false;
           this.projectiles = [];
@@ -3072,6 +3311,7 @@
             sideBlocks.forEach(b => {
               b.hp = Math.min(b.maxHp, b.hp + perBlock);
               b.burnTurns = 0;
+              b.charLevel = Math.max(0, b.charLevel - 1);
             });
           }
         }
@@ -3085,12 +3325,29 @@
           onBattleStateUpdated();
         }
 
+        _computeLaunchParams(p, ammoType) {
+          const dir = p.side === 0 ? 1 : -1;
+          const angleOffset = ammoType === 'ammo_trebuchet' ? 8 : 0;
+          const tierSpeedBonus = p.siegeTier === 1 ? 1.08 : p.siegeTier === 2 ? 1.12 : p.siegeTier === 3 ? 1.16 : 1.0;
+          const speedScale = (ammoType === 'ammo_sahi' ? 1.10
+            : ammoType === 'cannon' ? 1.05
+            : ammoType === 'ammo_barrel' ? 0.95
+            : ammoType === 'ammo_grejuva' ? 0.98
+            : ammoType === 'ammo_arrows' ? 1.06
+            : 1.0) * tierSpeedBonus;
+
+          // Scaled velocity for the wider 2160px siege battlefield
+          const baseSpd = (475 + p.power * 9.55) * p.kingdom.speedMult * speedScale;
+          const spawnX = p.catapultX + dir * (p.siegeTier >= 2 ? 36 : 24);
+          const spawnY = p.catapultY - (p.siegeTier === 1 ? 48 : p.siegeTier >= 2 ? 32 : 46);
+          return { dir, angleOffset, baseSpd, spawnX, spawnY };
+        }
+
         fireCurrentShot(remoteMsg = null) {
           if (!this.running || this.paused || this.gameOver) return;
           const p = this.getActivePlayer();
           if (!p) return;
 
-          // Handle incoming online opponent actions
           if (remoteMsg) {
             if (remoteMsg.upgradeSiegeTier !== undefined) {
               p.siegeTier = Math.min(3, remoteMsg.upgradeSiegeTier);
@@ -3121,7 +3378,6 @@
             return;
           }
 
-          // Broadcast shot to online opponent before mutating state
           if (!remoteMsg && this.mode === 'online' && !onlineMgr.isDemo) {
             onlineMgr.postEvent({
               type: 'SHOT',
@@ -3138,25 +3394,12 @@
 
           p.gold -= cost;
 
-          // Set cooldown if a skill ammunition was fired
           if (p.activeSkillAmmo) {
             if (p.kingdom.skill1.type === p.activeSkillAmmo) p.skill1Cooldown = p.kingdom.skill1.cooldown;
             if (p.kingdom.skill2.type === p.activeSkillAmmo) p.skill2Cooldown = p.kingdom.skill2.cooldown;
           }
 
-          const dir = p.side === 0 ? 1 : -1;
-          const angleOffset = ammoType === 'ammo_trebuchet' ? 8 : 0;
-          const tierSpeedBonus = p.siegeTier === 1 ? 1.08 : p.siegeTier === 2 ? 1.12 : p.siegeTier === 3 ? 1.16 : 1.0;
-          const speedScale = (ammoType === 'ammo_sahi' ? 1.10
-            : ammoType === 'cannon' ? 1.05
-            : ammoType === 'ammo_barrel' ? 0.95
-            : ammoType === 'ammo_grejuva' ? 0.98
-            : ammoType === 'ammo_arrows' ? 1.06
-            : 1.0) * tierSpeedBonus;
-
-          const baseSpd = (395 + p.power * 7.85) * p.kingdom.speedMult * speedScale;
-          const spawnX = p.catapultX + dir * (p.siegeTier >= 2 ? 36 : 24);
-          const spawnY = p.catapultY - (p.siegeTier === 1 ? 48 : p.siegeTier >= 2 ? 32 : 46);
+          const { dir, angleOffset, baseSpd, spawnX, spawnY } = this._computeLaunchParams(p, ammoType);
 
           const tierDmgMult = 1 + (p.siegeTier || 0) * 0.07;
           const mehterMult = p.mehterBuff ? 1.25 : 1.0;
@@ -3169,16 +3412,16 @@
           p.recoil = 1.0;
 
           const specs = {
-            stone:          { count: 1, spread: 0,   radius: 7.0,  dmg: 28, blast: 44, burn: 0 },
-            fireball:       { count: 1, spread: 0,   radius: 8.5,  dmg: 36, blast: 56, burn: 2 },
-            triple:         { count: 3, spread: 4.5, radius: 6.0,  dmg: 18, blast: 36, burn: 0 },
-            cannon:         { count: 1, spread: 0,   radius: 9.5,  dmg: 54, blast: 64, burn: 0 },
-            ammo_sahi:      { count: 1, spread: 0,   radius: 11.5, dmg: 76, blast: 78, burn: 0 },
-            ammo_grejuva:   { count: 1, spread: 0,   radius: 9.0,  dmg: 40, blast: 64, burn: 3 },
-            ammo_trebuchet: { count: 1, spread: 0,   radius: 12.0, dmg: 64, blast: 72, burn: 0 },
-            ammo_neft:      { count: 5, spread: 3.5, radius: 6.5,  dmg: 19, blast: 44, burn: 2 },
-            ammo_arrows:    { count: 7, spread: 2.2, radius: 5.0,  dmg: 14, blast: 30, burn: 2 },
-            ammo_barrel:    { count: 1, spread: 0,   radius: 12.5, dmg: 70, blast: 92, burn: 1 }
+            stone:          { count: 1, spread: 0,   radius: 7.5,  dmg: 29, blast: 46, burn: 0 },
+            fireball:       { count: 1, spread: 0,   radius: 9.0,  dmg: 38, blast: 58, burn: 2 },
+            triple:         { count: 3, spread: 4.5, radius: 6.2,  dmg: 19, blast: 38, burn: 0 },
+            cannon:         { count: 1, spread: 0,   radius: 10.0, dmg: 56, blast: 66, burn: 0 },
+            ammo_sahi:      { count: 1, spread: 0,   radius: 12.0, dmg: 78, blast: 82, burn: 0 },
+            ammo_grejuva:   { count: 1, spread: 0,   radius: 9.5,  dmg: 42, blast: 66, burn: 3 },
+            ammo_trebuchet: { count: 1, spread: 0,   radius: 12.5, dmg: 66, blast: 74, burn: 0 },
+            ammo_neft:      { count: 5, spread: 3.5, radius: 6.8,  dmg: 20, blast: 46, burn: 2 },
+            ammo_arrows:    { count: 7, spread: 2.2, radius: 5.2,  dmg: 15, blast: 32, burn: 2 },
+            ammo_barrel:    { count: 1, spread: 0,   radius: 13.0, dmg: 72, blast: 94, burn: 1 }
           };
 
           const spec = specs[ammoType] || specs.stone;
@@ -3204,46 +3447,125 @@
           }
 
           sound.playLaunch(isHeavy);
-          this._spawnParticles(spawnX, spawnY, isHeavy ? '#f59e0b' : '#cbd5e1', isHeavy ? 14 : 7, 130);
+          this._spawnParticles(spawnX, spawnY, isHeavy ? '#f59e0b' : '#cbd5e1', isHeavy ? 18 : 9, 150);
           if (isHeavy) {
-            this.shakeTime = 0.16;
-            this.shakeIntensity = 5;
+            this.shakeTime = 0.18;
+            this.shakeIntensity = 6;
           }
 
           this.phase = 'projectile';
           onBattleStateUpdated();
         }
 
+        _spawnBlockShatter(blk, pieceCount = 4) {
+          const cx = blk.x + blk.w * 0.5;
+          const cy = blk.y + blk.h * 0.5;
+          for (let d = 0; d < pieceCount; d++) {
+            this.debris.push({
+              x: cx + (Math.random() - 0.5) * 18,
+              y: cy + (Math.random() - 0.5) * 12,
+              vx: (Math.random() - 0.5) * 260,
+              vy: -130 - Math.random() * 210,
+              rot: Math.random() * Math.PI * 2,
+              vrot: (Math.random() - 0.5) * 11,
+              w: 9 + Math.random() * 8,
+              h: 6 + Math.random() * 6,
+              color: blk.mat === 'wood' ? '#784b2a' : blk.mat === 'brick' ? '#9a3412' : '#94a3b8',
+              border: '#1e1b18',
+              life: 1.25
+            });
+          }
+          for (let s = 0; s < 3; s++) {
+            this.smokeParticles.push({
+              x: cx + (Math.random() - 0.5) * 20,
+              y: cy + (Math.random() - 0.5) * 14,
+              vx: (Math.random() - 0.5) * 35,
+              vy: -25 - Math.random() * 35,
+              alpha: 0.62,
+              color: blk.burnTurns > 0 ? '#1f2937' : '#64748b',
+              size: 11 + Math.random() * 12,
+              life: 1.05,
+              maxLife: 1.05
+            });
+          }
+        }
+
         _detonateProjectile(pr) {
           const isBig = pr.blastRadius >= 60;
           if (isBig) {
             sound.playExplosion();
-            this.shakeTime = 0.28;
-            this.shakeIntensity = 9;
+            this.shakeTime = 0.32;
+            this.shakeIntensity = 11;
+            this.flashAlpha = 0.22;
           } else {
             sound.playImpact('stone', false);
-            this.shakeTime = 0.12;
-            this.shakeIntensity = 4;
+            this.shakeTime = 0.14;
+            this.shakeIntensity = 5;
           }
+
+          // Expanding shockwave ring
+          this.shockwaves.push({
+            x: pr.x,
+            y: pr.y,
+            radius: 8,
+            maxRadius: pr.blastRadius * 1.35,
+            color: pr.kind === 'ammo_grejuva' ? '#4ade80' : pr.burnTurns > 0 ? '#fb923c' : '#fde047',
+            life: 0.36,
+            maxLife: 0.36
+          });
 
           const mainColor = pr.kind === 'ammo_grejuva' ? '#22c55e'
             : pr.burnTurns > 0 ? '#f97316'
             : isBig ? '#fbbf24'
             : '#cbd5e1';
 
-          this._spawnParticles(pr.x, pr.y, mainColor, isBig ? 26 : 14, isBig ? 240 : 160);
-          for (let s = 0; s < (isBig ? 7 : 4); s++) {
+          this._spawnParticles(pr.x, pr.y, mainColor, isBig ? 32 : 16, isBig ? 260 : 175);
+          if (pr.burnTurns > 0 || isBig) {
+            this._spawnParticles(pr.x, pr.y, '#ef4444', isBig ? 18 : 10, 190);
+          }
+
+          for (let s = 0; s < (isBig ? 9 : 5); s++) {
             this.smokeParticles.push({
-              x: pr.x + (Math.random() - 0.5) * 24,
-              y: pr.y + (Math.random() - 0.5) * 18,
-              vx: (Math.random() - 0.5) * 28,
-              vy: -22 - Math.random() * 28,
-              alpha: 0.55,
-              color: '#475569',
-              size: 10 + Math.random() * 12,
-              life: 0.9,
-              maxLife: 0.9
+              x: pr.x + (Math.random() - 0.5) * 28,
+              y: pr.y + (Math.random() - 0.5) * 20,
+              vx: (Math.random() - 0.5) * 34,
+              vy: -26 - Math.random() * 34,
+              alpha: 0.65,
+              color: pr.burnTurns > 0 ? '#1e293b' : '#475569',
+              size: 12 + Math.random() * 14,
+              life: 1.1,
+              maxLife: 1.1
             });
+          }
+
+          // Damage battlefield obstacles in blast radius
+          for (const obs of this.obstacles) {
+            if (obs.hp <= 0) continue;
+            const ocx = obs.x + obs.w * 0.5;
+            const ocy = obs.y + obs.h * 0.5;
+            const odist = Math.hypot(ocx - pr.x, ocy - pr.y);
+            if (odist <= pr.blastRadius + 24) {
+              const odmg = Math.round(pr.damage * Math.max(0.4, 1 - odist / (pr.blastRadius + 36)));
+              obs.hp = Math.max(0, obs.hp - odmg);
+              this._spawnParticles(ocx, ocy, obs.kind === 'timber_barricade' ? '#92400e' : '#94a3b8', 10, 140);
+              if (obs.hp === 0) {
+                sound.playExplosion();
+                this._spawnParticles(ocx, ocy, obs.explosive ? '#f97316' : '#cbd5e1', obs.explosive ? 35 : 18, 250);
+                this.shockwaves.push({
+                  x: ocx,
+                  y: ocy,
+                  radius: 10,
+                  maxRadius: obs.explosive ? 135 : 75,
+                  color: obs.explosive ? '#f97316' : '#e2e8f0',
+                  life: 0.42,
+                  maxLife: 0.42
+                });
+                if (obs.explosive) {
+                  this.shakeTime = 0.35;
+                  this.shakeIntensity = 12;
+                }
+              }
+            }
           }
 
           const attacker = this.players[pr.side];
@@ -3283,28 +3605,20 @@
               blk.hp = Math.max(0, blk.hp - finalDmg);
               if (pr.burnTurns > 0 && blk.hp > 0) {
                 blk.burnTurns = Math.max(blk.burnTurns, pr.burnTurns);
+                blk.charLevel = Math.min(1, blk.charLevel + 0.45);
               }
               totalDealtToEnemy += finalDmg;
 
               if (blk.hp === 0) {
                 destroyedCount++;
-                for (let d = 0; d < 4; d++) {
-                  this.debris.push({
-                    x: cx,
-                    y: cy,
-                    vx: (Math.random() - 0.5) * 220,
-                    vy: -120 - Math.random() * 190,
-                    rot: Math.random() * Math.PI,
-                    vrot: (Math.random() - 0.5) * 9,
-                    w: 8 + Math.random() * 7,
-                    h: 5 + Math.random() * 5,
-                    color: blk.mat === 'wood' ? '#784b2a' : blk.mat === 'brick' ? '#9a3412' : '#94a3b8',
-                    border: '#1e1b18',
-                    life: 1.1
-                  });
-                }
+                this._spawnBlockShatter(blk, 5);
               }
             }
+          }
+
+          // Trigger structural gravity collapse check immediately on any column that lost blocks
+          if (destroyedCount > 0) {
+            this._wakeUnsupportedBlocks(enemySide);
           }
 
           if (totalDealtToEnemy > 0) {
@@ -3323,10 +3637,79 @@
               this._spawnFloatingText(pr.x, pr.y - 24, `-${scaledHpLoss}`, '#fca5a5');
             }
 
-            const lootGold = Math.min(32, 8 + destroyedCount * 5 + (hitKeep ? 8 : 0));
+            const lootGold = Math.min(34, 9 + destroyedCount * 5 + (hitKeep ? 8 : 0));
             attacker.gold += lootGold;
             this._spawnFloatingText(attacker.catapultX, attacker.catapultY - 76, t('floatLoot', lootGold), '#fde047');
           }
+        }
+
+        /* ---------------------------------------------------------------------
+         * STRUCTURAL GRAVITY: UPPER BLOCKS NEVER FLOAT IN MID-AIR!
+         * --------------------------------------------------------------------- */
+        _wakeUnsupportedBlocks(side) {
+          const cols = 7;
+          for (let c = 0; c < cols; c++) {
+            const colBlocks = this.blocks
+              .filter(b => b.side === side && b.col === c && b.hp > 0)
+              .sort((a, b) => b.y - a.y); // Bottom-most first
+
+            let expectedBottom = this.groundY;
+            for (const blk of colBlocks) {
+              const targetY = expectedBottom - blk.h;
+              if (blk.y < targetY - 1) {
+                blk.settled = false;
+              }
+              expectedBottom = targetY;
+            }
+          }
+        }
+
+        _updateStructuralGravity(dt) {
+          let anyFalling = false;
+          for (let side = 0; side < 2; side++) {
+            for (let c = 0; c < 7; c++) {
+              const colBlocks = this.blocks
+                .filter(b => b.side === side && b.col === c && b.hp > 0)
+                .sort((a, b) => b.y - a.y); // Bottom-most first
+
+              let supportTopY = this.groundY;
+              for (const blk of colBlocks) {
+                const targetY = supportTopY - blk.h;
+                if (blk.y < targetY - 0.5) {
+                  anyFalling = true;
+                  blk.settled = false;
+                  blk.vy += 1150 * dt;
+                  blk.y += blk.vy * dt;
+
+                  if (blk.y >= targetY) {
+                    const impactSpeed = blk.vy;
+                    blk.y = targetY;
+                    blk.vy = 0;
+                    blk.settled = true;
+
+                    // Realistic structural landing impact & dust burst
+                    if (impactSpeed > 140) {
+                      const fallDmg = Math.min(24, Math.round(impactSpeed * 0.025));
+                      blk.hp = Math.max(0, blk.hp - fallDmg);
+                      this._spawnParticles(blk.x + blk.w * 0.5, blk.y + blk.h, '#cbd5e1', 6, 95);
+                      sound.playImpact('stone', false);
+                      if (blk.hp === 0) {
+                        this._spawnBlockShatter(blk, 4);
+                        const owner = this.players[side];
+                        if (owner) owner.hp = Math.max(0, owner.hp - 4);
+                      }
+                    }
+                  }
+                } else {
+                  blk.y = targetY;
+                  blk.vy = 0;
+                  blk.settled = true;
+                }
+                supportTopY = blk.y;
+              }
+            }
+          }
+          return anyFalling;
         }
 
         _advanceTurn() {
@@ -3362,19 +3745,28 @@
 
           // Process burn damage on active player's burning blocks
           let burnTotal = 0;
+          let burnedDestroyed = false;
           for (const blk of this.blocks) {
             if (blk.side === nextP.side && blk.hp > 0 && blk.burnTurns > 0) {
               blk.burnTurns -= 1;
-              const burnDmg = 7;
+              blk.charLevel = Math.min(1, blk.charLevel + 0.35);
+              const burnDmg = 8;
               blk.hp = Math.max(0, blk.hp - burnDmg);
               burnTotal += burnDmg;
-              this._spawnParticles(blk.x + blk.w * 0.5, blk.y + blk.h * 0.5, '#f97316', 5, 65);
+              this._spawnParticles(blk.x + blk.w * 0.5, blk.y + blk.h * 0.5, '#f97316', 8, 85);
+              if (blk.hp === 0) {
+                burnedDestroyed = true;
+                this._spawnBlockShatter(blk, 4);
+              }
             }
           }
+          if (burnedDestroyed) {
+            this._wakeUnsupportedBlocks(nextP.side);
+          }
           if (burnTotal > 0) {
-            const hpBurn = Math.max(3, Math.round(burnTotal * 0.42));
+            const hpBurn = Math.max(4, Math.round(burnTotal * 0.42));
             nextP.hp = Math.max(0, nextP.hp - hpBurn);
-            this._spawnFloatingText(nextP.catapultX - (nextP.side === 0 ? 180 : -180), this.groundY - 140, t('floatBurn', hpBurn), '#fb923c');
+            this._spawnFloatingText(nextP.catapultX - (nextP.side === 0 ? 220 : -220), this.groundY - 145, t('floatBurn', hpBurn), '#fb923c');
             if (nextP.hp <= 0) {
               const winner = nextP.side === 0 ? 1 : 0;
               this._finishMatchAndNotify(winner);
@@ -3409,12 +3801,12 @@
 
           if ((this.mode === 'campaign' || this.mode === 'quick') && this.turnSide === 1) {
             this.phase = 'ai_thinking';
-            this.phaseTimer = 1.05;
+            this.phaseTimer = 0.95;
           } else if (this.mode === 'online') {
             if (onlineMgr.isDemo) {
               if (this.turnSide === 1) {
                 this.phase = 'ai_thinking';
-                this.phaseTimer = 1.1;
+                this.phaseTimer = 1.0;
               } else {
                 this.phase = 'aim';
               }
@@ -3429,12 +3821,66 @@
           onBattleStateUpdated();
         }
 
+        /* ---------------------------------------------------------------------
+         * SMARTER BALLISTIC-SIMULATING AI (AVOIDS OBSTACLES & NEVER WASTES SHOTS)
+         * --------------------------------------------------------------------- */
+        _simulateShotOutcome(ai, ammoType, angleDeg, powerVal) {
+          const { dir, angleOffset, baseSpd, spawnX, spawnY } = this._computeLaunchParams(ai, ammoType);
+          // Scale speed for candidate powerVal instead of ai.power
+          const tierSpeedBonus = ai.siegeTier === 1 ? 1.08 : ai.siegeTier === 2 ? 1.12 : ai.siegeTier === 3 ? 1.16 : 1.0;
+          const speedScale = (ammoType === 'ammo_sahi' ? 1.10
+            : ammoType === 'cannon' ? 1.05
+            : ammoType === 'ammo_barrel' ? 0.95
+            : ammoType === 'ammo_grejuva' ? 0.98
+            : ammoType === 'ammo_arrows' ? 1.06
+            : 1.0) * tierSpeedBonus;
+
+          const spd = (475 + powerVal * 9.55) * ai.kingdom.speedMult * speedScale;
+          const rad = ((angleDeg + angleOffset) * Math.PI) / 180;
+          const windAccel = this.wind * 11.5 * (1 - ai.kingdom.windResist);
+
+          let x = spawnX;
+          let y = spawnY;
+          let vx = Math.cos(rad) * spd * dir;
+          let vy = -Math.sin(rad) * spd;
+          const FIXED_DT = 1 / 60;
+
+          for (let step = 0; step < 360; step++) {
+            vx += windAccel * FIXED_DT;
+            vy += 460 * FIXED_DT;
+            x += vx * FIXED_DT;
+            y += vy * FIXED_DT;
+
+            // Check obstacle collision
+            for (const obs of this.obstacles) {
+              if (obs.hp <= 0) continue;
+              if (x >= obs.x - 6 && x <= obs.x + obs.w + 6 && y >= obs.y - 6 && y <= obs.y + obs.h) {
+                return { hitType: 'obstacle', x, y };
+              }
+            }
+
+            // Check player castle block collision
+            for (const blk of this.blocks) {
+              if (blk.side !== 0 || blk.hp <= 0) continue;
+              if (x >= blk.x - 4 && x <= blk.x + blk.w + 4 && y >= blk.y - 4 && y <= blk.y + blk.h + 4) {
+                return { hitType: 'castle', x, y, block: blk };
+              }
+            }
+
+            if (y >= this.groundY || x < 10 || x > this.W - 10) {
+              return { hitType: 'ground', x, y };
+            }
+          }
+          return { hitType: 'ground', x, y };
+        }
+
         _performAIShot() {
           const ai = this.players[1];
           const target = this.players[0];
           if (!ai || !target) return;
 
-          if (ai.hp < ai.maxHp * 0.38 && ai.gold >= 12 && Math.random() < 0.45) {
+          // Smart AI: Heal if damaged and has gold
+          if (ai.hp < ai.maxHp * 0.42 && ai.gold >= 12 && Math.random() < 0.5) {
             ai.gold -= 12;
             this._healCastle(ai, 55);
             sound.playFanfare('repair');
@@ -3443,38 +3889,115 @@
             return;
           }
 
-          if ((ai.siegeTier || 0) >= 2 && ai.gold >= 22 && Math.random() < 0.4) {
-            ai.selectedWeapon = 'cannon';
-          } else if (ai.gold >= 15 && Math.random() < 0.35) {
-            ai.selectedWeapon = 'triple';
-          } else if (ai.gold >= 10 && Math.random() < 0.4) {
-            ai.selectedWeapon = 'fireball';
-          } else {
-            ai.selectedWeapon = 'stone';
+          // Smart AI: Upgrade siege engine in campaign/quick when wealthy
+          const upgCost = this.getSiegeUpgradeCost(ai);
+          if (ai.siegeTier < 3 && ai.gold >= upgCost + 18 && Math.random() < 0.65) {
+            ai.gold -= upgCost;
+            ai.siegeTier += 1;
+            const tierInfo = t('siegeTiers')[ai.siegeTier];
+            sound.playFanfare('repair');
+            this._spawnFloatingText(ai.catapultX, ai.catapultY - 96, `⚙️ ${tierInfo.short}!`, '#ffd97d');
           }
 
-          const targetX = target.catapultX - 185 + (Math.random() - 0.5) * 40;
-          const dx = Math.abs(ai.catapultX - targetX);
-          const angleDeg = 42 + Math.round(Math.random() * 14);
-          const rad = (angleDeg * Math.PI) / 180;
-          const g = 460;
-          const windComp = this.wind * 11.5 * (1 - ai.kingdom.windResist) * 0.72;
-          const reqSpd = Math.sqrt(Math.max(180000, (dx * g) / Math.sin(2 * rad))) + windComp;
-          const tierSpeedBonus = ai.siegeTier === 1 ? 1.08 : ai.siegeTier === 2 ? 1.12 : ai.siegeTier === 3 ? 1.16 : 1.0;
+          // Smart AI: Use kingdom special skill when available
+          ai.activeSkillAmmo = null;
+          const s1 = ai.kingdom.skill1;
+          const req1 = this.getRequiredTierForSkill(s1);
+          const s1Cost = this.getAmmoCost(ai, s1.type) || s1.cost;
+          if (ai.siegeTier >= req1 && ai.skill1Cooldown === 0 && ai.gold >= s1Cost && Math.random() < 0.45) {
+            if (s1.type === 'buff_mehter' && !ai.mehterBuff) {
+              ai.mehterBuff = true;
+              ai.skill1Cooldown = s1.cooldown;
+              sound.playFanfare('mehter');
+              this._spawnFloatingText(ai.catapultX, ai.catapultY - 90, t('floatMehter'), '#ffd97d');
+            } else if (s1.type.startsWith('ammo_')) {
+              ai.activeSkillAmmo = s1.type;
+            }
+          }
 
-          let calcPower = ((reqSpd / (ai.kingdom.speedMult * tierSpeedBonus)) - 395) / 7.85;
-          const jitter = this.aiDifficulty === 'easy' ? 11 : this.aiDifficulty === 'normal' ? 5.5 : 2.2;
-          calcPower += (Math.random() - 0.5) * 2 * jitter;
+          // Choose best ammunition
+          if (!ai.activeSkillAmmo) {
+            if ((ai.siegeTier || 0) >= 2 && ai.gold >= 22 && Math.random() < 0.55) {
+              ai.selectedWeapon = 'cannon';
+            } else if (ai.gold >= 15 && Math.random() < 0.42) {
+              ai.selectedWeapon = 'triple';
+            } else if (ai.gold >= 10 && Math.random() < 0.48) {
+              ai.selectedWeapon = 'fireball';
+            } else {
+              ai.selectedWeapon = 'stone';
+            }
+          }
 
-          ai.angle = Math.max(25, Math.min(72, angleDeg));
-          ai.power = Math.max(35, Math.min(100, Math.round(calcPower)));
+          const activeAmmo = ai.activeSkillAmmo || ai.selectedWeapon;
+
+          // Pick high-value target block on Player 0's castle (Keep or base of tall tower)
+          const targetBlocks = this.blocks.filter(b => b.side === 0 && b.hp > 0);
+          let chosenTarget = targetBlocks.find(b => b.isKeep) || targetBlocks[0];
+          if (targetBlocks.length > 0 && Math.random() < 0.55) {
+            // Target lower support blocks of tallest remaining column to trigger structural collapse!
+            const sortedByHeight = [...targetBlocks].sort((a, b) => a.y - b.y);
+            const tallCol = sortedByHeight[0].col;
+            const baseOfTallCol = targetBlocks
+              .filter(b => b.col === tallCol)
+              .sort((a, b) => b.y - a.y)[0];
+            if (baseOfTallCol) chosenTarget = baseOfTallCol;
+          }
+
+          const goalX = chosenTarget ? (chosenTarget.x + chosenTarget.w * 0.5) : 210;
+          const goalY = chosenTarget ? (chosenTarget.y + chosenTarget.h * 0.5) : (this.groundY - 50);
+
+          // Ballistic Search across candidate angles (44°..68°) to clear obstacles and hit goalX accurately
+          const candidateAngles = [48, 54, 60, 44, 65];
+          let bestShot = null;
+          let bestScore = Infinity;
+
+          for (const ang of candidateAngles) {
+            let lowP = 30;
+            let highP = 100;
+            for (let iter = 0; iter < 11; iter++) {
+              const midP = (lowP + highP) * 0.5;
+              const sim = this._simulateShotOutcome(ai, activeAmmo, ang, midP);
+
+              // Note: AI shoots leftward (decreasing x), so larger power sends projectile further left (smaller x)
+              if (sim.hitType === 'obstacle') {
+                // Too flat or short—increase power to arc further
+                lowP = midP;
+              } else if (sim.x > goalX) {
+                // Fell short (to the right of player castle) -> need more power
+                lowP = midP;
+              } else {
+                // Overshot (to the left of target) -> need less power
+                highP = midP;
+              }
+
+              const distErr = Math.hypot(sim.x - goalX, sim.y - goalY);
+              const penalty = sim.hitType === 'castle' ? 0 : sim.hitType === 'obstacle' ? 400 : 120;
+              const totalScore = distErr + penalty;
+              if (totalScore < bestScore) {
+                bestScore = totalScore;
+                bestShot = { angle: ang, power: midP };
+              }
+            }
+          }
+
+          const chosenAngle = bestShot ? bestShot.angle : 54;
+          const chosenPower = bestShot ? bestShot.power : 76;
+
+          // Apply calibrated difficulty dispersion so AI is smart and never fires wildly off-screen
+          const powerJitter = this.aiDifficulty === 'easy' ? 4.8
+            : this.aiDifficulty === 'normal' ? 2.2
+            : 0.7;
+          const finalPower = chosenPower + (Math.random() - 0.5) * 2 * powerJitter;
+
+          ai.angle = Math.max(25, Math.min(76, chosenAngle));
+          ai.power = Math.max(30, Math.min(100, Math.round(finalPower)));
 
           this.phase = 'aim';
           this.fireCurrentShot();
         }
 
         _spawnFloatingText(x, y, text, color = '#ffd97d') {
-          this.floatingTexts.push({ x, y, vy: -34, text, color, life: 1.5 });
+          this.floatingTexts.push({ x, y, vy: -34, text, color, life: 1.55 });
         }
 
         _spawnParticles(x, y, color, count = 12, speed = 150) {
@@ -3488,9 +4011,9 @@
               vy: Math.sin(ang) * spd - 40,
               alpha: 1,
               color,
-              size: 2.5 + Math.random() * 3.5,
-              life: 0.55 + Math.random() * 0.35,
-              maxLife: 0.9
+              size: 2.5 + Math.random() * 3.8,
+              life: 0.55 + Math.random() * 0.4,
+              maxLife: 0.95
             });
           }
         }
@@ -3500,19 +4023,22 @@
 
           for (const cl of this.clouds) {
             cl.x += (cl.speed + this.wind * 1.4) * dt;
-            if (cl.x > this.W + 140) cl.x = -140;
-            if (cl.x < -140) cl.x = this.W + 140;
+            if (cl.x > this.W + 160) cl.x = -160;
+            if (cl.x < -160) cl.x = this.W + 160;
           }
           for (const bd of this.birds) {
             bd.x += bd.speed * dt;
             bd.phase += dt * 7;
-            if (bd.x > this.W + 80) bd.x = -80;
+            if (bd.x > this.W + 90) bd.x = -90;
           }
 
           if (!this.running || this.paused) return;
 
           if (this.shakeTime > 0) {
             this.shakeTime = Math.max(0, this.shakeTime - dt);
+          }
+          if (this.flashAlpha > 0) {
+            this.flashAlpha = Math.max(0, this.flashAlpha - dt * 1.1);
           }
           if (this.sandstormAlpha > 0) {
             this.sandstormAlpha = Math.max(0, this.sandstormAlpha - dt * 0.12);
@@ -3523,6 +4049,43 @@
               p.recoil = Math.max(0, p.recoil - dt * 2.8);
             }
           }
+
+          // Continuous fire & rising smoke emitter for burning castle blocks
+          this.fireTickTimer += dt;
+          if (this.fireTickTimer >= 0.14) {
+            this.fireTickTimer = 0;
+            for (const blk of this.blocks) {
+              if (blk.hp > 0 && blk.burnTurns > 0) {
+                const bx = blk.x + blk.w * (0.2 + Math.random() * 0.6);
+                const by = blk.y + blk.h * 0.3;
+                this.smokeParticles.push({
+                  x: bx,
+                  y: by,
+                  vx: this.wind * 2.2 + (Math.random() - 0.5) * 14,
+                  vy: -32 - Math.random() * 24,
+                  alpha: 0.48,
+                  color: '#1e293b',
+                  size: 7 + Math.random() * 7,
+                  life: 0.9,
+                  maxLife: 0.9
+                });
+                this.particles.push({
+                  x: bx,
+                  y: by,
+                  vx: this.wind * 1.5 + (Math.random() - 0.5) * 20,
+                  vy: -55 - Math.random() * 45,
+                  alpha: 1,
+                  color: Math.random() < 0.5 ? '#fbbf24' : '#f97316',
+                  size: 2.2 + Math.random() * 2,
+                  life: 0.45,
+                  maxLife: 0.45
+                });
+              }
+            }
+          }
+
+          // Always update structural gravity so unsupported stones fall realistically
+          const blocksStillFalling = this._updateStructuralGravity(dt);
 
           if (this.phase === 'ai_thinking' && !this.gameOver) {
             this.phaseTimer -= dt;
@@ -3548,7 +4111,22 @@
                 pr.y += pr.vy * FIXED_DT;
 
                 pr.trail.push({ x: pr.x, y: pr.y });
-                if (pr.trail.length > 18) pr.trail.shift();
+                if (pr.trail.length > 22) pr.trail.shift();
+
+                // Check collision with valley obstacles
+                let hitObstacle = false;
+                for (const obs of this.obstacles) {
+                  if (obs.hp <= 0) continue;
+                  if (
+                    pr.x + pr.radius >= obs.x &&
+                    pr.x - pr.radius <= obs.x + obs.w &&
+                    pr.y + pr.radius >= obs.y &&
+                    pr.y - pr.radius <= obs.y + obs.h
+                  ) {
+                    hitObstacle = true;
+                    break;
+                  }
+                }
 
                 const enemySide = pr.side === 0 ? 1 : 0;
                 let hitBlock = false;
@@ -3565,7 +4143,7 @@
                   }
                 }
 
-                if (hitBlock || pr.y >= this.groundY || pr.x < -120 || pr.x > this.W + 120) {
+                if (hitObstacle || hitBlock || pr.y >= this.groundY || pr.x < -120 || pr.x > this.W + 120) {
                   if (pr.y >= this.groundY) pr.y = this.groundY;
                   this._detonateProjectile(pr);
                   this.projectiles.splice(i, 1);
@@ -3573,7 +4151,8 @@
               }
             }
 
-            if (this.projectiles.length === 0 && !this.gameOver) {
+            // Wait until both projectiles finish AND falling castle blocks settle before advancing turn!
+            if (this.projectiles.length === 0 && !blocksStillFalling && !this.gameOver) {
               this.physicsAccumulator = 0;
               this._advanceTurn();
             }
@@ -3591,7 +4170,7 @@
 
           for (let i = this.debris.length - 1; i >= 0; i--) {
             const db = this.debris[i];
-            db.vy += 520 * dt;
+            db.vy += 560 * dt;
             db.x += db.vx * dt;
             db.y += db.vy * dt;
             db.rot += db.vrot * dt;
@@ -3599,7 +4178,7 @@
             if (db.y >= this.groundY) {
               db.y = this.groundY;
               db.vy *= -0.35;
-              db.vx *= 0.7;
+              db.vx *= 0.68;
             }
             if (db.life <= 0) this.debris.splice(i, 1);
           }
@@ -3608,10 +4187,18 @@
             const sm = this.smokeParticles[i];
             sm.x += sm.vx * dt;
             sm.y += sm.vy * dt;
-            sm.size += 12 * dt;
+            sm.size += 13 * dt;
             sm.life -= dt;
-            sm.alpha = Math.max(0, (sm.life / sm.maxLife) * 0.55);
+            sm.alpha = Math.max(0, (sm.life / sm.maxLife) * 0.58);
             if (sm.life <= 0) this.smokeParticles.splice(i, 1);
+          }
+
+          for (let i = this.shockwaves.length - 1; i >= 0; i--) {
+            const sw = this.shockwaves[i];
+            sw.life -= dt;
+            const prog = 1 - Math.max(0, sw.life / sw.maxLife);
+            sw.radius = 8 + (sw.maxRadius - 8) * prog;
+            if (sw.life <= 0) this.shockwaves.splice(i, 1);
           }
 
           for (let i = this.floatingTexts.length - 1; i >= 0; i--) {
@@ -3640,7 +4227,7 @@
           ctx.clearRect(0, 0, cw, ch);
 
           const aspect = cw / Math.max(1, ch);
-          const skyCrop = aspect > 2.3 ? Math.min(225, (aspect - 2.3) * 115) : 0;
+          const skyCrop = aspect > 2.3 ? Math.min(245, (aspect - 2.3) * 120) : 0;
           const effectiveH = this.H - skyCrop;
 
           const scaleX = cw / this.W;
@@ -3662,6 +4249,7 @@
           ctx.scale(scale, scale);
 
           this._renderMountainsAndTerrain(ctx);
+          this._renderBattlefieldObstacles(ctx);
           this._renderCastles(ctx);
           this._renderCatapults(ctx);
           if (this.phase === 'aim' && this._canLocalControlTurn()) {
@@ -3674,18 +4262,22 @@
             ctx.fillStyle = `rgba(217, 155, 68, ${this.sandstormAlpha})`;
             ctx.fillRect(-200, 0, this.W + 400, this.H + 200);
           }
+          if (this.flashAlpha > 0) {
+            ctx.fillStyle = `rgba(255, 245, 200, ${this.flashAlpha})`;
+            ctx.fillRect(-200, 0, this.W + 400, this.H + 200);
+          }
 
           ctx.restore();
         }
 
         _renderSkyBackdrop(ctx, cw, ch) {
           const palettes = {
-            day:      ['#1e3a8a', '#3b82f6', '#bae6fd'],
-            dusk:     ['#311042', '#9d174d', '#fdba74'],
-            desert:   ['#7c2d12', '#d97706', '#fef08a'],
-            overcast: ['#1e293b', '#475569', '#94a3b8'],
-            crimson:  ['#450a0a', '#991b1b', '#fca5a5'],
-            imperial: ['#1e1b4b', '#4338ca', '#fde68a']
+            day:      ['#172e6e', '#3b82f6', '#bae6fd'],
+            dusk:     ['#2a0d3b', '#9d174d', '#fdba74'],
+            desert:   ['#6c240d', '#d97706', '#fef08a'],
+            overcast: ['#172033', '#475569', '#94a3b8'],
+            crimson:  ['#3b0707', '#991b1b', '#fca5a5'],
+            imperial: ['#18153f', '#4338ca', '#fde68a']
           };
           const cols = palettes[this.skyTheme] || palettes.day;
           const skyGrad = ctx.createLinearGradient(0, 0, 0, ch);
@@ -3698,22 +4290,22 @@
 
         _renderMountainsAndTerrain(ctx) {
           ctx.save();
-          const sunGrad = ctx.createRadialGradient(this.W * 0.52, 165, 8, this.W * 0.52, 165, 95);
+          const sunGrad = ctx.createRadialGradient(this.W * 0.52, 175, 10, this.W * 0.52, 175, 115);
           sunGrad.addColorStop(0, 'rgba(255, 251, 214, 0.95)');
           sunGrad.addColorStop(0.4, 'rgba(253, 224, 71, 0.35)');
           sunGrad.addColorStop(1, 'rgba(253, 224, 71, 0)');
           ctx.fillStyle = sunGrad;
           ctx.beginPath();
-          ctx.arc(this.W * 0.52, 165, 95, 0, Math.PI * 2);
+          ctx.arc(this.W * 0.52, 175, 115, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
 
           ctx.fillStyle = 'rgba(255, 255, 255, 0.24)';
           for (const cl of this.clouds) {
             ctx.beginPath();
-            ctx.arc(cl.x, cl.y, 26 * cl.scale, 0, Math.PI * 2);
-            ctx.arc(cl.x + 22 * cl.scale, cl.y - 6 * cl.scale, 22 * cl.scale, 0, Math.PI * 2);
-            ctx.arc(cl.x - 22 * cl.scale, cl.y - 3 * cl.scale, 19 * cl.scale, 0, Math.PI * 2);
+            ctx.arc(cl.x, cl.y, 28 * cl.scale, 0, Math.PI * 2);
+            ctx.arc(cl.x + 24 * cl.scale, cl.y - 6 * cl.scale, 24 * cl.scale, 0, Math.PI * 2);
+            ctx.arc(cl.x - 24 * cl.scale, cl.y - 3 * cl.scale, 21 * cl.scale, 0, Math.PI * 2);
             ctx.fill();
           }
 
@@ -3728,27 +4320,31 @@
             ctx.stroke();
           }
 
+          // Distant Mountain Range across 2160px width
           ctx.fillStyle = this.skyTheme === 'desert' ? 'rgba(120, 53, 15, 0.35)' : 'rgba(30, 41, 59, 0.38)';
           ctx.beginPath();
-          ctx.moveTo(-250, this.groundY);
-          ctx.lineTo(120, 390);
-          ctx.lineTo(390, 470);
-          ctx.lineTo(720, 355);
-          ctx.lineTo(1040, 455);
-          ctx.lineTo(1380, 375);
-          ctx.lineTo(1920, this.groundY);
+          ctx.moveTo(-300, this.groundY);
+          ctx.lineTo(150, 410);
+          ctx.lineTo(480, 495);
+          ctx.lineTo(860, 365);
+          ctx.lineTo(1220, 480);
+          ctx.lineTo(1640, 385);
+          ctx.lineTo(2020, 460);
+          ctx.lineTo(2460, this.groundY);
           ctx.closePath();
           ctx.fill();
 
+          // Midground Rolling Valley Hills
           ctx.fillStyle = this.skyTheme === 'desert' ? 'rgba(146, 64, 14, 0.5)' : 'rgba(20, 83, 45, 0.45)';
           ctx.beginPath();
-          ctx.moveTo(-250, this.groundY);
-          ctx.quadraticCurveTo(320, 465, 840, 520);
-          ctx.quadraticCurveTo(1360, 460, 1920, this.groundY);
+          ctx.moveTo(-300, this.groundY);
+          ctx.quadraticCurveTo(420, 495, 1080, 555);
+          ctx.quadraticCurveTo(1740, 490, 2460, this.groundY);
           ctx.closePath();
           ctx.fill();
 
-          const groundGrad = ctx.createLinearGradient(0, this.groundY, 0, this.H + 140);
+          // Ground Layer
+          const groundGrad = ctx.createLinearGradient(0, this.groundY, 0, this.H + 160);
           if (this.skyTheme === 'desert') {
             groundGrad.addColorStop(0, '#d97706');
             groundGrad.addColorStop(0.14, '#92400e');
@@ -3759,7 +4355,7 @@
             groundGrad.addColorStop(1, '#291509');
           }
           ctx.fillStyle = groundGrad;
-          ctx.fillRect(-300, this.groundY, this.W + 600, this.H - this.groundY + 160);
+          ctx.fillRect(-300, this.groundY, this.W + 600, this.H - this.groundY + 180);
 
           ctx.fillStyle = this.skyTheme === 'desert' ? '#fbbf24' : '#65a30d';
           ctx.fillRect(-300, this.groundY - 2, this.W + 600, 6);
@@ -3772,28 +4368,161 @@
           }
         }
 
+        /* ---------------------------------------------------------------------
+         * RENDER REALISTIC VALLEY OBSTACLES (ROCK HILLS, AQUEDUCTS, POWDER WAGONS)
+         * --------------------------------------------------------------------- */
+        _renderBattlefieldObstacles(ctx) {
+          for (const obs of this.obstacles) {
+            if (obs.hp <= 0) continue;
+            const hpRatio = obs.hp / obs.maxHp;
+
+            ctx.save();
+            // Ground contact shadow
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+            ctx.beginPath();
+            ctx.ellipse(obs.x + obs.w * 0.5, this.groundY + 3, obs.w * 0.56, 8, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (obs.kind === 'rock_hill') {
+              // Layered 2.5D Craggy Outcrop / Desert Mesa
+              const grad = ctx.createLinearGradient(obs.x, obs.y, obs.x, obs.y + obs.h);
+              if (this.skyTheme === 'desert') {
+                grad.addColorStop(0, '#f59e0b');
+                grad.addColorStop(0.55, '#b45309');
+                grad.addColorStop(1, '#78350f');
+              } else {
+                grad.addColorStop(0, '#94a3b8');
+                grad.addColorStop(0.55, '#475569');
+                grad.addColorStop(1, '#1e293b');
+              }
+              ctx.fillStyle = grad;
+              ctx.beginPath();
+              ctx.moveTo(obs.x - 10, this.groundY);
+              ctx.lineTo(obs.x + obs.w * 0.16, obs.y + obs.h * 0.35);
+              ctx.lineTo(obs.x + obs.w * 0.38, obs.y);
+              ctx.lineTo(obs.x + obs.w * 0.68, obs.y + obs.h * 0.12);
+              ctx.lineTo(obs.x + obs.w * 0.88, obs.y + obs.h * 0.45);
+              ctx.lineTo(obs.x + obs.w + 10, this.groundY);
+              ctx.closePath();
+              ctx.fill();
+              ctx.strokeStyle = '#0f172a';
+              ctx.lineWidth = 1.6;
+              ctx.stroke();
+
+              // Shaded right ridge facet for 3D depth
+              ctx.fillStyle = 'rgba(15, 23, 42, 0.32)';
+              ctx.beginPath();
+              ctx.moveTo(obs.x + obs.w * 0.38, obs.y);
+              ctx.lineTo(obs.x + obs.w * 0.68, obs.y + obs.h * 0.12);
+              ctx.lineTo(obs.x + obs.w * 0.88, obs.y + obs.h * 0.45);
+              ctx.lineTo(obs.x + obs.w + 10, this.groundY);
+              ctx.lineTo(obs.x + obs.w * 0.52, this.groundY);
+              ctx.closePath();
+              ctx.fill();
+            } else if (obs.kind === 'ruin_pillar') {
+              // Ancient Stone Aqueduct Arch / Watch Ruin
+              const stoneGrad = ctx.createLinearGradient(obs.x, obs.y, obs.x + obs.w, obs.y + obs.h);
+              stoneGrad.addColorStop(0, '#cbd5e1');
+              stoneGrad.addColorStop(1, '#475569');
+              ctx.fillStyle = stoneGrad;
+              ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
+              ctx.strokeStyle = '#1e293b';
+              ctx.lineWidth = 1.6;
+              ctx.strokeRect(obs.x, obs.y, obs.w, obs.h);
+
+              // Archway cutout
+              ctx.fillStyle = '#1e293b';
+              ctx.beginPath();
+              ctx.arc(obs.x + obs.w * 0.5, obs.y + obs.h * 0.56, obs.w * 0.26, Math.PI, 0);
+              ctx.lineTo(obs.x + obs.w * 0.76, this.groundY);
+              ctx.lineTo(obs.x + obs.w * 0.24, this.groundY);
+              ctx.closePath();
+              ctx.fill();
+
+              // Broken cornice cap
+              ctx.fillStyle = '#e2e8f0';
+              ctx.fillRect(obs.x - 5, obs.y - 6, obs.w * 0.75, 8);
+            } else if (obs.kind === 'timber_barricade') {
+              // Angled Wooden Siege Chevaux-de-Frise / Palisade Barricade
+              ctx.strokeStyle = '#451a03';
+              ctx.lineWidth = 5;
+              ctx.lineCap = 'round';
+              for (let i = 0; i < 4; i++) {
+                const sx = obs.x + 6 + i * 11;
+                ctx.beginPath();
+                ctx.moveTo(sx, this.groundY);
+                ctx.lineTo(sx + (i % 2 === 0 ? 12 : -12), obs.y);
+                ctx.stroke();
+              }
+              ctx.fillStyle = '#78350f';
+              ctx.fillRect(obs.x, obs.y + obs.h * 0.45, obs.w, 8);
+              ctx.strokeStyle = '#ffd97d';
+              ctx.lineWidth = 1;
+              ctx.strokeRect(obs.x, obs.y + obs.h * 0.45, obs.w, 8);
+            } else if (obs.kind === 'powder_wagon') {
+              // Explosive Gunpowder Supply Wagon
+              ctx.fillStyle = '#7c2d12';
+              ctx.fillRect(obs.x + 4, obs.y + 6, obs.w - 8, obs.h - 14);
+              ctx.strokeStyle = '#f97316';
+              ctx.lineWidth = 1.4;
+              ctx.strokeRect(obs.x + 4, obs.y + 6, obs.w - 8, obs.h - 14);
+
+              // Powder barrels on wagon
+              ctx.fillStyle = '#b91c1c';
+              ctx.beginPath();
+              ctx.arc(obs.x + 18, obs.y + 8, 8, 0, Math.PI * 2);
+              ctx.arc(obs.x + 35, obs.y + 8, 8, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.strokeStyle = '#ffd97d';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+
+              // Wagon wheels
+              for (const wx of [obs.x + 13, obs.x + obs.w - 13]) {
+                ctx.fillStyle = '#291509';
+                ctx.beginPath();
+                ctx.arc(wx, this.groundY - 7, 7, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#d97706';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+              }
+            }
+
+            if (hpRatio < 0.75) {
+              ctx.strokeStyle = 'rgba(15, 23, 42, 0.85)';
+              ctx.lineWidth = 1.8;
+              ctx.beginPath();
+              ctx.moveTo(obs.x + obs.w * 0.3, obs.y + 8);
+              ctx.lineTo(obs.x + obs.w * 0.55, obs.y + obs.h * 0.6);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+        }
+
         _renderCastles(ctx) {
           for (let side = 0; side < 2; side++) {
             const player = this.players[side];
             if (!player || !player.kingdom) continue;
             const k = player.kingdom;
 
-            const castleStartX = side === 0 ? 110 : this.W - 110 - 6 * 36;
-            const castleCenterX = castleStartX + 108;
+            const cols = 7;
+            const castleStartX = side === 0 ? 96 : this.W - 96 - cols * 36;
+            const castleCenterX = castleStartX + (cols * 36) * 0.5;
             const depthX = side === 0 ? 16 : -16;
             const depthY = -11;
 
-            const shadowGrad = ctx.createRadialGradient(castleCenterX + depthX * 0.4, this.groundY + 4, 20, castleCenterX + depthX * 0.4, this.groundY + 4, 175);
+            const shadowGrad = ctx.createRadialGradient(castleCenterX + depthX * 0.4, this.groundY + 4, 22, castleCenterX + depthX * 0.4, this.groundY + 4, 195);
             shadowGrad.addColorStop(0, 'rgba(0, 0, 0, 0.58)');
             shadowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
             ctx.fillStyle = shadowGrad;
             ctx.beginPath();
-            ctx.ellipse(castleCenterX + depthX * 0.4, this.groundY + 5, 175, 16, 0, 0, Math.PI * 2);
+            ctx.ellipse(castleCenterX + depthX * 0.4, this.groundY + 5, 195, 17, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Kingdom-Specific Foundation Plinth & Surrounding Landmarks
             const plinthX = castleStartX - 14;
-            const plinthW = 6 * 36 + 28;
+            const plinthW = cols * 36 + 28;
             const plinthY = this.groundY - 11;
             const plinthH = 12;
 
@@ -3805,16 +4534,17 @@
               ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
               ctx.lineWidth = 3;
               ctx.beginPath();
-              ctx.arc(castleCenterX + depthX * 0.4, this.groundY, 178, Math.PI, 0);
+              ctx.arc(castleCenterX + depthX * 0.4, this.groundY, 195, Math.PI, 0);
               ctx.fill();
               ctx.stroke();
               ctx.restore();
             }
 
+            // Sort bottom-to-top using live blk.y so falling blocks draw cleanly
             const sideBlocks = this.blocks
               .filter(b => b.side === side && b.hp > 0)
               .sort((a, b) => {
-                if (a.row !== b.row) return a.row - b.row;
+                if (Math.abs(a.y - b.y) > 2) return b.y - a.y;
                 return side === 0 ? a.col - b.col : b.col - a.col;
               });
 
@@ -3907,8 +4637,14 @@
               ctx.fillStyle = fGrad;
               ctx.fillRect(blk.x, blk.y, blk.w, blk.h);
 
+              // Soot / Char Overlay if burned
+              if (blk.charLevel > 0 || blk.burnTurns > 0) {
+                ctx.fillStyle = `rgba(15, 10, 8, ${Math.min(0.62, (blk.charLevel || 0.35) * 0.65)})`;
+                ctx.fillRect(blk.x, blk.y, blk.w, blk.h);
+              }
+
               // Top specular highlight
-              ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
               ctx.fillRect(blk.x + 1, blk.y + 1, blk.w - 2, 2);
 
               ctx.strokeStyle = edgeCol;
@@ -3917,7 +4653,6 @@
 
               // Kingdom-Specific Wall Texture, Arches & Heraldic Ornaments
               if (k.id === 'mogol' && blk.mat === 'wood') {
-                // Horizontal heavy timber logs + iron vertical binding straps
                 ctx.strokeStyle = '#291509';
                 ctx.lineWidth = 1.2;
                 ctx.beginPath();
@@ -3930,7 +4665,6 @@
                 ctx.fillRect(blk.x + 5, blk.y, 2.5, blk.h);
                 ctx.fillRect(blk.x + blk.w - 7.5, blk.y, 2.5, blk.h);
               } else {
-                // Masonry horizontal & staggered vertical seams
                 ctx.strokeStyle = 'rgba(15, 23, 42, 0.35)';
                 ctx.lineWidth = 0.9;
                 ctx.beginPath();
@@ -3942,10 +4676,8 @@
                 ctx.stroke();
               }
 
-              // Kingdom-specific windows & wall decorations
               const midX = blk.x + blk.w * 0.5;
-              if (k.id === 'osmanli' && (blk.row === 3 || blk.row === 6) && (blk.logicalCol === 1 || blk.logicalCol === 3)) {
-                // Ottoman pointed arch window (Sivri Kemer)
+              if (k.id === 'osmanli' && (blk.row === 3 || blk.row === 6) && (blk.logicalCol === 1 || blk.logicalCol === 4)) {
                 ctx.fillStyle = '#1e1b18';
                 ctx.beginPath();
                 ctx.moveTo(midX - 4, blk.y + blk.h - 3);
@@ -3957,8 +4689,7 @@
                 ctx.strokeStyle = '#f59e0b';
                 ctx.lineWidth = 0.9;
                 ctx.stroke();
-              } else if (k.id === 'bizans' && (blk.row === 3 || blk.row === 6) && (blk.logicalCol === 0 || blk.logicalCol === 2)) {
-                // Byzantine semicircular Roman brick arch window
+              } else if (k.id === 'bizans' && (blk.row === 3 || blk.row === 6) && (blk.logicalCol === 1 || blk.logicalCol === 3)) {
                 ctx.fillStyle = '#1e1b18';
                 ctx.beginPath();
                 ctx.arc(midX, blk.y + 10, 4.2, Math.PI, 0);
@@ -3970,8 +4701,7 @@
                 ctx.lineWidth = 1.2;
                 ctx.stroke();
               } else if (k.id === 'kutsal_roma') {
-                if ((blk.row === 4 || blk.row === 7) && (blk.logicalCol === 1 || blk.logicalCol === 4)) {
-                  // Narrow Gothic lancet slit
+                if ((blk.row === 4 || blk.row === 7) && (blk.logicalCol === 1 || blk.logicalCol === 5)) {
                   ctx.fillStyle = '#0f172a';
                   ctx.beginPath();
                   ctx.moveTo(midX - 2.2, blk.y + blk.h - 2);
@@ -3981,8 +4711,7 @@
                   ctx.lineTo(midX + 2.2, blk.y + blk.h - 2);
                   ctx.closePath();
                   ctx.fill();
-                } else if (blk.row === 3 && (blk.logicalCol === 0 || blk.logicalCol === 5)) {
-                  // Knightly Templar/Imperial Cross Shield hung on outer tower
+                } else if (blk.row === 3 && (blk.logicalCol === 0 || blk.logicalCol === 6)) {
                   ctx.fillStyle = '#f8fafc';
                   ctx.beginPath();
                   ctx.moveTo(midX - 5, blk.y + 4);
@@ -3997,7 +4726,6 @@
                   ctx.fillRect(midX - 3.5, blk.y + 9, 7, 2);
                 }
               } else if (k.id === 'memluk' && blk.row === 4 && (blk.logicalCol === 1 || blk.logicalCol === 3)) {
-                // Mamluk horseshoe arch window
                 ctx.fillStyle = '#291509';
                 ctx.beginPath();
                 ctx.arc(midX, blk.y + 9, 4.5, Math.PI * 0.85, Math.PI * 0.15, false);
@@ -4008,8 +4736,7 @@
                 ctx.strokeStyle = '#ffd97d';
                 ctx.lineWidth = 0.9;
                 ctx.stroke();
-              } else if (k.id === 'mogol' && blk.row === 2 && (blk.logicalCol === 1 || blk.logicalCol === 4)) {
-                // Round bronze nomadic shield hung on timber wall
+              } else if (k.id === 'mogol' && blk.row === 2 && (blk.logicalCol === 1 || blk.logicalCol === 5)) {
                 ctx.fillStyle = '#d97706';
                 ctx.beginPath();
                 ctx.arc(midX, blk.y + blk.h * 0.5, 5.5, 0, Math.PI * 2);
@@ -4024,15 +4751,24 @@
                 this._renderBlockRoof(ctx, blk, k, depthX, depthY);
               }
 
-              // Battle damage cracks
-              if (hpRatio < 0.68) {
-                ctx.strokeStyle = 'rgba(15, 23, 42, 0.85)';
-                ctx.lineWidth = 1.5;
+              // Multi-branch jagged fracture cracks when damaged
+              if (hpRatio < 0.72) {
+                ctx.strokeStyle = 'rgba(15, 23, 42, 0.9)';
+                ctx.lineWidth = 1.6;
                 ctx.beginPath();
-                ctx.moveTo(blk.x + 6, blk.y + 3);
-                ctx.lineTo(blk.x + blk.w * 0.52, blk.y + blk.h * 0.55);
-                ctx.lineTo(blk.x + blk.w - 6, blk.y + blk.h - 3);
+                ctx.moveTo(blk.x + 5, blk.y + 2);
+                ctx.lineTo(blk.x + blk.w * 0.45, blk.y + blk.h * 0.48);
+                ctx.lineTo(blk.x + blk.w * 0.32, blk.y + blk.h - 2);
+                if (hpRatio < 0.42) {
+                  ctx.moveTo(blk.x + blk.w * 0.45, blk.y + blk.h * 0.48);
+                  ctx.lineTo(blk.x + blk.w - 4, blk.y + blk.h * 0.78);
+                }
                 ctx.stroke();
+              }
+
+              // Active flickering fire flames directly on burning blocks!
+              if (blk.burnTurns > 0) {
+                this._renderBlockFlames(ctx, blk);
               }
 
               // Side Banner Flag on outer watchtower blocks
@@ -4049,7 +4785,6 @@
                 ctx.stroke();
 
                 if (k.id === 'mogol') {
-                  // Mongol horse-tail Tuğ standard
                   ctx.fillStyle = '#f8fafc';
                   ctx.beginPath();
                   ctx.moveTo(poleX, poleBaseY - 22);
@@ -4072,13 +4807,37 @@
               }
             }
 
-            // Kingdom-Specific Fortress Main Gate
             this._renderKingdomGate(ctx, side, k, castleCenterX);
           }
         }
 
+        _renderBlockFlames(ctx, blk) {
+          ctx.save();
+          const tFlicker = this.animTime * 14 + blk.x * 0.2;
+          for (let f = 0; f < 3; f++) {
+            const fx = blk.x + 6 + f * 12;
+            const fy = blk.y + 3;
+            const hFlame = 11 + Math.sin(tFlicker + f * 2.1) * 4.5;
+            const sway = Math.cos(tFlicker + f) * 3;
+
+            ctx.fillStyle = 'rgba(239, 68, 68, 0.85)';
+            ctx.beginPath();
+            ctx.moveTo(fx - 5, fy);
+            ctx.quadraticCurveTo(fx + sway, fy - hFlame, fx + 5, fy);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.92)';
+            ctx.beginPath();
+            ctx.moveTo(fx - 2.8, fy);
+            ctx.quadraticCurveTo(fx + sway * 0.7, fy - hFlame * 0.65, fx + 2.8, fy);
+            ctx.closePath();
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
         _renderKingdomBaseDetails(ctx, side, k, plinthX, plinthW, plinthY, plinthH, depthX, depthY) {
-          // 3D top and side face of foundation plinth
           ctx.fillStyle = k.id === 'memluk' ? '#d97706' : k.id === 'mogol' ? '#5c3a21' : '#64748b';
           ctx.beginPath();
           ctx.moveTo(plinthX, plinthY);
@@ -4121,7 +4880,6 @@
           ctx.lineWidth = 1;
           ctx.strokeRect(plinthX, plinthY, plinthW, plinthH);
 
-          // Sloped defensive stone talus buttresses
           ctx.fillStyle = k.id === 'memluk' ? '#92400e' : '#334155';
           ctx.beginPath();
           ctx.moveTo(plinthX, plinthY);
@@ -4136,10 +4894,8 @@
           ctx.closePath();
           ctx.fill();
 
-          // Kingdom-specific environmental props beside the castle
           const outerX = side === 0 ? plinthX - 24 : plinthX + plinthW + 24;
           if (k.id === 'osmanli') {
-            // Imperial Cypress trees (Selvi Ağaçları)
             for (const dx of [0, side === 0 ? -16 : 16]) {
               const tx = outerX + dx;
               ctx.fillStyle = '#451a03';
@@ -4150,7 +4906,6 @@
               ctx.fill();
             }
           } else if (k.id === 'memluk') {
-            // Oasis Date Palm Tree beside desert fortress
             ctx.strokeStyle = '#78350f';
             ctx.lineWidth = 4.5;
             ctx.beginPath();
@@ -4164,7 +4919,6 @@
               ctx.fill();
             }
           } else if (k.id === 'mogol') {
-            // Spiked wooden palisade stakes in front of the fort
             const stakeStart = side === 0 ? plinthX + plinthW + 4 : plinthX - 28;
             for (let s = 0; s < 5; s++) {
               const sx = stakeStart + s * 5;
@@ -4183,7 +4937,6 @@
           const topY = blk.y;
 
           if (blk.roofType === 'minaret') {
-            // Ottoman Slender Conical Lead Spire with Balcony & Golden Crescent
             ctx.fillStyle = '#e7e5e4';
             ctx.fillRect(blk.x - 2, topY - 4, blk.w + 4, 4);
             ctx.fillStyle = '#334155';
@@ -4201,7 +4954,6 @@
             ctx.arc(cx, topY - 38, 3, 0, Math.PI * 2);
             ctx.fill();
           } else if (blk.roofType === 'gothic_spire') {
-            // Holy Roman Steep Slate-Blue Needle Spire with Cross
             ctx.fillStyle = '#475569';
             ctx.fillRect(blk.x - 3, topY - 5, blk.w + 6, 5);
             ctx.fillStyle = '#1e3a8a';
@@ -4223,7 +4975,6 @@
             ctx.lineTo(cx + 3, topY - 43);
             ctx.stroke();
           } else if (blk.roofType === 'mamluk_dome') {
-            // Secondary Ribbed Mamluk Dome
             ctx.fillStyle = '#d97706';
             ctx.beginPath();
             ctx.moveTo(blk.x + 3, topY);
@@ -4235,7 +4986,6 @@
             ctx.lineWidth = 1.1;
             ctx.stroke();
           } else if (blk.roofType === 'byzantine_turret') {
-            // Byzantine Brick-Banded Watch Turret with Red Tile Roof
             ctx.fillStyle = '#9a3412';
             ctx.beginPath();
             ctx.moveTo(blk.x - 2, topY);
@@ -4247,7 +4997,6 @@
             ctx.lineWidth = 1;
             ctx.stroke();
           } else if (blk.roofType === 'pagoda') {
-            // Mongol Concave Sweeping Pavilion Roof with Upturned Eaves
             ctx.fillStyle = '#0369a1';
             ctx.beginPath();
             ctx.moveTo(blk.x - 6, topY - 2);
@@ -4261,7 +5010,6 @@
             ctx.lineWidth = 1.2;
             ctx.stroke();
           } else if (blk.roofType === 'sawtooth') {
-            // Mamluk Stepped Sawtooth Merlons
             ctx.fillStyle = '#f6d89e';
             for (let i = 0; i < 3; i++) {
               const mx = blk.x + 2 + i * 11;
@@ -4273,14 +5021,12 @@
               ctx.fill();
             }
           } else if (blk.roofType === 'machicolation') {
-            // Holy Roman Overhanging Machicolation Battlements
             ctx.fillStyle = '#64748b';
             ctx.fillRect(blk.x - 2, topY - 4, blk.w + 4, 4);
             for (let i = 0; i < 3; i++) {
               ctx.fillRect(blk.x + 1 + i * 12, topY - 10, 8, 6);
             }
           } else if (blk.roofType === 'palisade_spike') {
-            // Mongol Sharpened Log Tips
             ctx.fillStyle = '#784b2a';
             for (let i = 0; i < 4; i++) {
               const sx = blk.x + 1 + i * 8.5;
@@ -4292,7 +5038,6 @@
               ctx.fill();
             }
           } else {
-            // Standard Stone Crenellations (Merlons)
             ctx.fillStyle = k.id === 'osmanli' ? '#e7e5e4' : '#cbd5e1';
             for (let i = 0; i < 3; i++) {
               ctx.fillRect(blk.x + 2 + i * 12, topY - 6, 8, 6);
@@ -4303,7 +5048,6 @@
         _renderKingdomGate(ctx, side, k, castleCenterX) {
           ctx.save();
           if (k.id === 'osmanli') {
-            // Imperial Pointed Arch Gate (Bab-ı Hümayun) with Gold Frame
             ctx.fillStyle = '#1c1917';
             ctx.beginPath();
             ctx.moveTo(castleCenterX - 15, this.groundY);
@@ -4316,7 +5060,6 @@
             ctx.lineWidth = 2;
             ctx.stroke();
           } else if (k.id === 'memluk') {
-            // Mamluk Horseshoe Gate
             ctx.fillStyle = '#1c1917';
             ctx.beginPath();
             ctx.arc(castleCenterX, this.groundY - 24, 15, Math.PI * 0.85, Math.PI * 0.15, false);
@@ -4328,7 +5071,6 @@
             ctx.lineWidth = 2;
             ctx.stroke();
           } else if (k.id === 'mogol') {
-            // Heavy Timber Beam Fort Gate with Brass Studs
             ctx.fillStyle = '#291509';
             ctx.fillRect(castleCenterX - 15, this.groundY - 30, 30, 30);
             ctx.strokeStyle = '#d97706';
@@ -4339,7 +5081,6 @@
             ctx.lineTo(castleCenterX, this.groundY);
             ctx.stroke();
           } else {
-            // Arched Iron-Portcullis Castle Gate (Byzantine & Holy Roman)
             ctx.fillStyle = '#1c1917';
             ctx.beginPath();
             ctx.arc(castleCenterX, this.groundY - 24, 15, Math.PI, 0);
@@ -4362,7 +5103,6 @@
 
         _renderRoyalKeepBlock(ctx, blk, k, depthX, depthY) {
           const side = blk.side;
-          // 3D Isometric Top & Side Faces for Royal Keep
           ctx.fillStyle = '#e2e8f0';
           ctx.beginPath();
           ctx.moveTo(blk.x, blk.y);
@@ -4391,13 +5131,15 @@
           ctx.lineWidth = 1.6;
           ctx.strokeRect(blk.x, blk.y, blk.w, blk.h);
 
-          // Kingdom-Specific Grand Royal Keep Crown / Dome / Pavilion
+          if (blk.burnTurns > 0) {
+            this._renderBlockFlames(ctx, blk);
+          }
+
           const cx = blk.x + blk.w * 0.5;
           const topY = blk.y;
 
           ctx.save();
           if (k.id === 'osmanli') {
-            // Wide Imperial Ottoman Lead Dome + Flanking Half-Domes + Golden Crescent Finial
             ctx.fillStyle = '#334155';
             ctx.beginPath();
             ctx.arc(cx - 18, topY, 10, Math.PI, 0);
@@ -4413,12 +5155,10 @@
             ctx.strokeStyle = '#ffd97d';
             ctx.lineWidth = 1.6;
             ctx.stroke();
-            // Golden Alem Crescent
             ctx.beginPath();
             ctx.arc(cx, topY - 26, 3.5, 0.4, Math.PI * 1.75);
             ctx.stroke();
           } else if (k.id === 'bizans') {
-            // High Clerestory Drum + Purple & Gold Ribbed Hagia Dome
             ctx.fillStyle = '#d6d3d1';
             ctx.fillRect(cx - 16, topY - 9, 32, 9);
             ctx.fillStyle = '#581c87';
@@ -4429,7 +5169,6 @@
             ctx.lineWidth = 1.8;
             ctx.stroke();
           } else if (k.id === 'kutsal_roma') {
-            // Towering Gothic Cathedral Spire with Side Pinnacles & Rose Window
             ctx.fillStyle = '#1e3a8a';
             ctx.beginPath();
             ctx.moveTo(cx - 21, topY);
@@ -4447,7 +5186,6 @@
             ctx.lineWidth = 1.2;
             ctx.stroke();
           } else if (k.id === 'memluk') {
-            // Ornate Bulbous Horseshoe Mamluk Dome with Golden Ribs
             ctx.fillStyle = '#b45309';
             ctx.beginPath();
             ctx.moveTo(cx - 18, topY);
@@ -4459,7 +5197,6 @@
             ctx.lineWidth = 1.6;
             ctx.stroke();
           } else {
-            // Mongol Great Khan Golden Ger / Sweeping Pavilion Crown
             ctx.fillStyle = '#f8fafc';
             ctx.fillRect(cx - 17, topY - 8, 34, 8);
             ctx.fillStyle = '#0284c7';
@@ -4475,7 +5212,6 @@
           }
           ctx.restore();
 
-          // Grand Waving Royal Standard Flag
           const wave = Math.sin(this.animTime * 5 + side) * 4.5;
           const flagDir = side === 0 ? 1 : -1;
           const mastBase = k.id === 'kutsal_roma' ? topY - 34 : topY - 24;
@@ -4510,7 +5246,6 @@
             ctx.save();
             ctx.translate(p.catapultX + recoilShift, p.catapultY);
 
-            // Ground shadow
             ctx.fillStyle = 'rgba(0, 0, 0, 0.38)';
             ctx.beginPath();
             ctx.ellipse(0, -1, 34 + tier * 3, 5.5, 0, 0, Math.PI * 2);
@@ -4525,7 +5260,7 @@
             }
 
             if (tier === 0) {
-              // TIER 0: Lv.1 Wooden Catapult (Ahşap Mancınık)
+              // TIER 0: Lv.1 Wooden Catapult
               ctx.strokeStyle = '#5c3a21';
               ctx.lineWidth = 5;
               ctx.lineCap = 'round';
@@ -4566,7 +5301,7 @@
                 ctx.stroke();
               }
             } else if (tier === 1) {
-              // TIER 1: Lv.2 Heavy Counterweight Trebuchet (Ağır Trebuchet)
+              // TIER 1: Lv.2 Heavy Trebuchet
               ctx.strokeStyle = '#451a03';
               ctx.lineWidth = 5.5;
               ctx.lineCap = 'round';
@@ -4615,7 +5350,7 @@
                 ctx.stroke();
               }
             } else if (tier === 2) {
-              // TIER 2: Lv.3 Bronze Siege Cannon (Tunç Kuşatma Topu)
+              // TIER 2: Lv.3 Bronze Siege Cannon
               ctx.fillStyle = '#1e293b';
               for (const bx of [-28 * dir, -21 * dir, -24.5 * dir]) {
                 const by = bx === -24.5 * dir ? -10 : -4;
@@ -4678,7 +5413,7 @@
               ctx.arc(6 * dir, -11, 3, 0, Math.PI * 2);
               ctx.fill();
             } else {
-              // TIER 3: Lv.4 Imperial Basilica Bombard (İmparatorluk Şahi Bataryası)
+              // TIER 3: Lv.4 Imperial Basilica Bombard
               ctx.fillStyle = '#78350f';
               ctx.fillRect(-32 * dir - 5, -14, 10, 14);
               ctx.strokeStyle = '#f59e0b';
@@ -4739,44 +5474,34 @@
           const p = this.getActivePlayer();
           if (!p) return;
 
-          const dir = p.side === 0 ? 1 : -1;
           const ammoType = p.activeSkillAmmo || p.selectedWeapon;
-          const angleOffset = ammoType === 'ammo_trebuchet' ? 8 : 0;
-          const tierSpeedBonus = p.siegeTier === 1 ? 1.08 : p.siegeTier === 2 ? 1.12 : p.siegeTier === 3 ? 1.16 : 1.0;
-          const speedScale = (ammoType === 'ammo_sahi' ? 1.10
-            : ammoType === 'cannon' ? 1.05
-            : ammoType === 'ammo_barrel' ? 0.95
-            : ammoType === 'ammo_grejuva' ? 0.98
-            : ammoType === 'ammo_arrows' ? 1.06
-            : 1.0) * tierSpeedBonus;
-
+          const { dir, angleOffset, baseSpd, spawnX, spawnY } = this._computeLaunchParams(p, ammoType);
           const rad = ((p.angle + angleOffset) * Math.PI) / 180;
-          const spd = (395 + p.power * 7.85) * p.kingdom.speedMult * speedScale;
           const windAccel = this.wind * 11.5 * (1 - p.kingdom.windResist);
 
-          let x = p.catapultX + dir * (p.siegeTier >= 2 ? 36 : 24);
-          let y = p.catapultY - (p.siegeTier === 1 ? 48 : p.siegeTier >= 2 ? 32 : 46);
-          let vx = Math.cos(rad) * spd * dir;
-          let vy = -Math.sin(rad) * spd;
+          let x = spawnX;
+          let y = spawnY;
+          let vx = Math.cos(rad) * baseSpd * dir;
+          let vy = -Math.sin(rad) * baseSpd;
           const dt = 0.045;
 
           ctx.save();
-          for (let step = 0; step < 22; step++) {
+          for (let step = 0; step < 24; step++) {
             vx += windAccel * dt;
             vy += 460 * dt;
             x += vx * dt;
             y += vy * dt;
             if (y >= this.groundY) break;
 
-            const alpha = Math.max(0.1, 0.92 - step * 0.038);
+            const alpha = Math.max(0.1, 0.92 - step * 0.036);
             ctx.fillStyle = `rgba(255, 224, 130, ${alpha})`;
             ctx.beginPath();
-            ctx.arc(x, y, Math.max(2.2, 5.2 - step * 0.14), 0, Math.PI * 2);
+            ctx.arc(x, y, Math.max(2.4, 5.5 - step * 0.14), 0, Math.PI * 2);
             ctx.fill();
           }
 
           if (this.isDragging) {
-            ctx.strokeStyle = 'rgba(255, 217, 125, 0.75)';
+            ctx.strokeStyle = 'rgba(255, 217, 125, 0.78)';
             ctx.lineWidth = 2.5;
             ctx.setLineDash([6, 6]);
             ctx.beginPath();
@@ -4790,7 +5515,7 @@
         _renderProjectiles(ctx) {
           for (const pr of this.projectiles) {
             if (pr.trail.length > 1) {
-              ctx.strokeStyle = pr.burnTurns > 0 ? 'rgba(249, 115, 22, 0.55)' : 'rgba(226, 232, 240, 0.45)';
+              ctx.strokeStyle = pr.burnTurns > 0 ? 'rgba(249, 115, 22, 0.58)' : 'rgba(226, 232, 240, 0.48)';
               ctx.lineWidth = pr.radius * 0.85;
               ctx.lineCap = 'round';
               ctx.beginPath();
@@ -4816,6 +5541,17 @@
         }
 
         _renderParticlesAndPopups(ctx) {
+          for (const sw of this.shockwaves) {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, sw.life / sw.maxLife) * 0.75;
+            ctx.strokeStyle = sw.color;
+            ctx.lineWidth = 3.5;
+            ctx.beginPath();
+            ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
           for (const db of this.debris) {
             ctx.save();
             ctx.translate(db.x, db.y);
@@ -4851,7 +5587,7 @@
           for (const ft of this.floatingTexts) {
             ctx.save();
             ctx.globalAlpha = Math.min(1, ft.life);
-            ctx.font = '800 20px Inter, sans-serif';
+            ctx.font = '800 22px Inter, sans-serif';
             ctx.textAlign = 'center';
             ctx.fillStyle = '#0f172a';
             ctx.fillText(ft.text, ft.x + 1.5, ft.y + 1.5);
@@ -4867,7 +5603,7 @@
         screenToWorld(clientX, clientY) {
           const rect = this.canvas.getBoundingClientRect();
           const aspect = this.canvas.width / this.canvas.height;
-          const skyCrop = aspect > 2.3 ? Math.min(225, (aspect - 2.3) * 115) : 0;
+          const skyCrop = aspect > 2.3 ? Math.min(245, (aspect - 2.3) * 120) : 0;
           const effectiveH = this.H - skyCrop;
 
           const scaleX = this.canvas.width / this.W;
@@ -4908,7 +5644,7 @@
           if (pullDist > 12) {
             const rawAngle = (Math.atan2(Math.max(10, dy), Math.max(15, dx)) * 180) / Math.PI;
             p.angle = Math.max(15, Math.min(82, Math.round(rawAngle)));
-            p.power = Math.max(25, Math.min(100, Math.round(25 + (pullDist / 220) * 75)));
+            p.power = Math.max(25, Math.min(100, Math.round(25 + (pullDist / 240) * 75)));
             onBattleStateUpdated();
           }
         }
@@ -4924,7 +5660,7 @@
       }
 
       /* =========================================================================
-       * 8. UI CONTROLLERS, STORY DIALOGUE, CHAT, PWA & EVENT WIRING
+       * 8. UI CONTROLLERS, TUTORIAL OVERLAY, STORY, CHAT, PWA & EVENT WIRING
        * ========================================================================= */
       const canvas = document.getElementById('battleCanvas');
       const engine = new BattleEngine(canvas);
@@ -4998,6 +5734,15 @@
         document.getElementById('modeOnlineDesc').textContent = t('modeOnlineDesc');
         document.getElementById('btnObjectiveText').textContent = t('btnObjective');
         document.getElementById('menuMottoText').textContent = t('menuMotto');
+
+        document.getElementById('tutModalTitle').textContent = t('tutModalTitle');
+        document.getElementById('tutStep1Title').textContent = t('tutStep1Title');
+        document.getElementById('tutStep1Desc').innerHTML = t('tutStep1Desc');
+        document.getElementById('tutStep2Title').textContent = t('tutStep2Title');
+        document.getElementById('tutStep2Desc').innerHTML = t('tutStep2Desc');
+        document.getElementById('tutStep3Title').textContent = t('tutStep3Title');
+        document.getElementById('tutStep3Desc').innerHTML = t('tutStep3Desc');
+        document.getElementById('btnConfirmBattleTutorial').textContent = t('tutConfirmBtn');
 
         document.getElementById('btnOpenPauseMenu').textContent = t('hudMenu');
         document.getElementById('hudAngleLabel').textContent = t('hudAngle');
@@ -5209,7 +5954,6 @@
           startPreBattleStory(ch);
         });
 
-        // Permanent Kingdom Upgrades (including 4-Tier Siege Engine Model!)
         const upgGrid = document.getElementById('upgradesGrid');
         upgGrid.innerHTML = '';
         t('campUpgrades').forEach(u => {
@@ -5365,8 +6109,25 @@
           'pauseModal',
           'resultModal',
           'storyClashModal',
-          'pwaInstallModal'
+          'pwaInstallModal',
+          'battleTutorialModal'
         ].forEach(id => document.getElementById(id).classList.add('hidden'));
+      }
+
+      function showBattleTutorialIfFirstTime(forceOpen = false) {
+        const seen = localStorage.getItem('warball_tutorial_seen_v1');
+        if (forceOpen || !seen) {
+          engine.paused = true;
+          document.getElementById('battleTutorialModal').classList.remove('hidden');
+        }
+      }
+
+      function closeBattleTutorial() {
+        localStorage.setItem('warball_tutorial_seen_v1', '1');
+        document.getElementById('battleTutorialModal').classList.add('hidden');
+        if (document.getElementById('pauseModal').classList.contains('hidden')) {
+          engine.paused = false;
+        }
       }
 
       function launchBattle(config) {
@@ -5390,6 +6151,7 @@
 
         checkMobileOrientationPrompt();
         engine.startMatch(config);
+        showBattleTutorialIfFirstTime(false);
       }
 
       function returnToMainMenu() {
@@ -5503,9 +6265,9 @@
         if (engine.wind === 0) {
           windEl.textContent = t('windNone');
         } else if (engine.wind > 0) {
-          windEl.textContent = `➔ ${Math.abs(engine.wind)}`;
+          windEl.textContent = `🌬️ ➔ ${Math.abs(engine.wind)}`;
         } else {
-          windEl.textContent = `⬅ ${Math.abs(engine.wind)}`;
+          windEl.textContent = `🌬️ ⬅ ${Math.abs(engine.wind)}`;
         }
 
         const activeP = engine.getActivePlayer();
@@ -5526,11 +6288,10 @@
         document.getElementById('hudPowerVal').textContent = `${displayPlayer.power}%`;
         document.getElementById('goldAmountText').textContent = displayPlayer.gold;
 
-        // 4-Tier Siege Engine HUD Button & Cannonball Lock Status
+        // 4-Tier Siege Engine HUD Button (100/200/300 in Online, 150/300/450 otherwise)
         const tierIdx = displayPlayer.siegeTier || 0;
         const tierInfo = t('siegeTiers')[tierIdx];
-        const upgCosts = [150, 300, 450];
-        const nextUpgCost = upgCosts[tierIdx] || 0;
+        const nextUpgCost = engine.getSiegeUpgradeCost(displayPlayer);
         const btnUpgHud = document.getElementById('btnUpgradeSiegeHud');
         document.getElementById('siegeHudName').textContent = `⚙️ ${tierInfo.short}`;
         if (tierIdx >= 3) {
@@ -5569,14 +6330,14 @@
         const s1Cost = engine.getAmmoCost(displayPlayer, s1.type) || s1.cost;
         const s2Cost = engine.getAmmoCost(displayPlayer, s2.type) || s2.cost;
 
-        document.getElementById('skill1Name').textContent = getSkillName(s1);
+        document.getElementById('skill1Name').textContent = `✨ ${getSkillName(s1)}`;
         document.getElementById('skill1Sub').textContent = tierIdx < req1
           ? `🔒 ${t('siegeTiers')[req1].short}`
           : displayPlayer.skill1Cooldown > 0
             ? t('cooldownTurns', displayPlayer.skill1Cooldown)
             : (s1Cost === 0 ? t('readyFree') : `${s1Cost} ${t('goldUnit')}`);
 
-        document.getElementById('skill2Name').textContent = getSkillName(s2);
+        document.getElementById('skill2Name').textContent = `⚡ ${getSkillName(s2)}`;
         document.getElementById('skill2Sub').textContent = tierIdx < req2
           ? `🔒 ${t('siegeTiers')[req2].short}`
           : displayPlayer.skill2Cooldown > 0
@@ -5720,7 +6481,7 @@
       }
 
       /* -----------------------------------------------------------------------
-       * WIRE ALL BUTTONS, MODALS, PWA INSTALL/DOWNLOAD & INPUT EVENTS
+       * WIRE ALL BUTTONS, MODALS, PAUSE MENU, TUTORIAL, PWA & INPUT EVENTS
        * ----------------------------------------------------------------------- */
       document.querySelectorAll('[data-close-modal]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -5759,6 +6520,55 @@
       document.getElementById('btnOpenKingdomDetails').addEventListener('click', () => {
         document.getElementById('objectiveModal').classList.remove('hidden');
       });
+
+      // In-Battle Tutorial Modal Triggers
+      document.getElementById('btnOpenBattleTutorial').addEventListener('click', () => {
+        showBattleTutorialIfFirstTime(true);
+      });
+      document.getElementById('btnConfirmBattleTutorial').addEventListener('click', closeBattleTutorial);
+      document.getElementById('btnCloseBattleTutorialX').addEventListener('click', closeBattleTutorial);
+
+      // Pause Menu Controls
+      document.getElementById('btnOpenPauseMenu').addEventListener('click', () => {
+        if (!engine.running) return;
+        engine.paused = true;
+        document.getElementById('pauseModal').classList.remove('hidden');
+      });
+      document.getElementById('btnResumeGame').addEventListener('click', () => {
+        document.getElementById('pauseModal').classList.add('hidden');
+        engine.paused = false;
+      });
+      document.getElementById('btnRestartBattle').addEventListener('click', () => {
+        document.getElementById('pauseModal').classList.add('hidden');
+        if (engine.mode === 'campaign') {
+          const ch = CHAPTERS.find(c => c.id === engine.chapterId) || CHAPTERS[0];
+          launchBattle({
+            mode: 'campaign',
+            chapterId: ch.id,
+            p1Kingdom: selectedPlayerKingdom,
+            p2Kingdom: ch.enemyKingdom,
+            aiDifficulty: ch.aiDiff,
+            windMode: ch.windMode,
+            windSurprise: ch.windSurprise,
+            castleLayout: ch.castleLayout,
+            skyTheme: ch.skyTheme
+          });
+        } else {
+          engine.startMatch({
+            mode: engine.mode,
+            p1Kingdom: engine.players[0].kingdom.id,
+            p2Kingdom: engine.players[1].kingdom.id,
+            aiDifficulty: engine.aiDifficulty,
+            windMode: engine.windMode,
+            p1SiegeTier: selectedStartSiegeTier,
+            p2SiegeTier: selectedStartSiegeTier
+          });
+        }
+      });
+      document.getElementById('btnOpenGuideFromPause').addEventListener('click', () => {
+        document.getElementById('objectiveModal').classList.remove('hidden');
+      });
+      document.getElementById('btnExitToMainMenu').addEventListener('click', returnToMainMenu);
 
       document.getElementById('btnModeCampaign').addEventListener('click', () => {
         sound.unlock();
@@ -5955,7 +6765,7 @@
         engine.fireCurrentShot();
       });
 
-      // Pause & Result Modal Controls
+      // Result Modal Controls
       document.getElementById('btnResultSecondary').addEventListener('click', () => {
         if (engine.mode === 'online' && !onlineMgr.isDemo) {
           onlineMgr.postEvent({ type: 'LEAVE_ROOM' });
